@@ -667,6 +667,57 @@ function initScrollEnhancements() {
   });
 }
 
+/* ===========================================================================
+   Section Focus & Staggered Scroll Entrances
+   ======================================================================== */
+function initModernScrollExperience() {
+  const sections = Array.from(document.querySelectorAll<HTMLElement>('main > section:not(#hero-slider-section)'));
+  if (sections.length === 0) return;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const staggerSelectors = [
+    '#core-solutions .solution-modern-card',
+    '#industries .grid > div',
+    '#projects .grid > div',
+    '#clients .client-logo-card',
+    '#why-choose .techno-what-card'
+  ].join(', ');
+
+  sections.forEach((section) => section.classList.add('scroll-section'));
+
+  const items = Array.from(document.querySelectorAll<HTMLElement>(staggerSelectors));
+  items.forEach((item, index) => {
+    item.classList.add('scroll-item');
+    item.style.setProperty('--scroll-delay', `${(index % 4) * 80}ms`);
+  });
+
+  if (reduceMotion) {
+    sections.forEach((section) => section.classList.add('is-in-view'));
+    items.forEach((item) => item.classList.add('is-in-view'));
+    return;
+  }
+
+  const sectionObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      (entry.target as HTMLElement).classList.add('is-in-view');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -12% 0px' });
+
+  sections.forEach((section) => sectionObserver.observe(section));
+
+  const itemObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      (entry.target as HTMLElement).classList.add('is-in-view');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -7% 0px' });
+
+  items.forEach((item) => itemObserver.observe(item));
+}
+
 /* ==========================================================================
    Industries We Serve - Interactive Sector Dossier Controller
    ========================================================================== */
@@ -912,13 +963,74 @@ function initHeroMultiSlider() {
   startAutoSlide();
 }
 
+/* ===========================================================================
+   Home Page Experience Enhancements
+   ======================================================================== */
+function initHomeExperience() {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hero = document.getElementById('hero-slider-section');
+
+  if (hero && !reduceMotion && window.matchMedia('(pointer: fine)').matches) {
+    let frame: number | null = null;
+    let pointerX = 0;
+    let pointerY = 0;
+
+    const updateParallax = () => {
+      frame = null;
+      hero.style.setProperty('--hero-parallax-x', `${pointerX * 10}px`);
+      hero.style.setProperty('--hero-parallax-y', `${pointerY * 7}px`);
+      hero.style.setProperty('--hero-content-x', `${pointerX * -4}px`);
+      hero.style.setProperty('--hero-content-y', `${pointerY * -3}px`);
+    };
+
+    hero.addEventListener('pointermove', (event) => {
+      const bounds = hero.getBoundingClientRect();
+      pointerX = (event.clientX - bounds.left) / bounds.width - 0.5;
+      pointerY = (event.clientY - bounds.top) / bounds.height - 0.5;
+      if (frame === null) frame = requestAnimationFrame(updateParallax);
+    });
+
+    hero.addEventListener('pointerleave', () => {
+      pointerX = 0;
+      pointerY = 0;
+      if (frame === null) frame = requestAnimationFrame(updateParallax);
+    });
+  }
+
+  const cards = document.querySelectorAll<HTMLElement>('.solution-modern-card');
+  if (cards.length === 0) return;
+
+  cards.forEach((card, index) => {
+    card.classList.add('experience-reveal');
+    card.style.transitionDelay = `${Math.min(index % 4, 3) * 70}ms`;
+  });
+
+  if (reduceMotion) {
+    cards.forEach((card) => card.classList.add('is-visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const card = entry.target as HTMLElement;
+      card.classList.add('is-visible');
+      observer.unobserve(card);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  cards.forEach((card) => observer.observe(card));
+}
+
 // Initialize all interactive components
 init3DFluidWave();
 initHeroTypewriter();
 initHeroMultiSlider();
+initHomeExperience();
 initNavbarScroll();
 initTestimonialSlider();
 initScrollLoadUnload();
 initScrollEnhancements();
+initModernScrollExperience();
 initIndustriesDossier();
 initSectorMatrixCarousel();
