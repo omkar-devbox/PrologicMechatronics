@@ -2023,88 +2023,99 @@ laser-line-emerald {
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Header Outer Floating Container */
+/* Header Full-Width Glassy Bar (Transparent Frosted Glass Box, No Rounded Corners) */
 #techno-navbar {
-  padding-top: 1rem !important;
-  padding-bottom: 0.5rem !important;
-  padding-left: 1rem !important;
-  padding-right: 1rem !important;
+  padding: 0 !important;
   margin: 0 !important;
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
+  background: rgba(255, 255, 255, 0.45) !important;
+  backdrop-filter: blur(24px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 4px 20px -2px rgba(16, 16, 68, 0.05) !important;
+  pointer-events: auto !important;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@media (min-width: 640px) {
-  #techno-navbar {
-    padding-left: 1.5rem !important;
-    padding-right: 1.5rem !important;
-  }
-}
-
-@media (min-width: 1024px) {
-  #techno-navbar {
-    padding-left: 2rem !important;
-    padding-right: 2rem !important;
-  }
 }
 
 .navbar-scrolled#techno-navbar,
 #techno-navbar.navbar-scrolled {
-  padding-top: 0.65rem !important;
-  padding-bottom: 0.45rem !important;
+  background: rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(24px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+  border-bottom-color: rgba(209, 220, 235, 0.75) !important;
+  box-shadow: 0 4px 24px -2px rgba(16, 16, 68, 0.1) !important;
 }
 
-/* Floating Header Bar (100% transparent dock across all sections & scroll states) */
+/* Header Container Inside Full Glassy Bar (Flat Rectangular Box, No Rounded Corners, Full Width) */
 .header-glass-dock,
 .header-glass-dock:hover,
 .navbar-scrolled .header-glass-dock {
   background: transparent !important;
   border: none !important;
-  border-color: transparent !important;
+  border-radius: 0 !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  padding: 0.35rem 0.5rem !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 0.3rem 1rem !important;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (min-width: 640px) {
   .header-glass-dock,
   .navbar-scrolled .header-glass-dock {
-    padding: 0.4rem 0.75rem !important;
+    padding: 0.35rem 1.5rem !important;
   }
 }
 
 @media (min-width: 1024px) {
   .header-glass-dock,
   .navbar-scrolled .header-glass-dock {
-    padding: 0.45rem 0.95rem !important;
+    padding: 0.4rem 2rem !important;
   }
 }
 
-/* Base logo states & enhanced sizing (Clean transparent floating logo) */
+.nav-brand-link {
+  display: inline-flex !important;
+  align-items: center;
+  padding: 0.12rem 0.55rem !important;
+  background: #FFFFFF;
+  border: 1px solid rgba(209, 220, 235, 0.95);
+  border-radius: 0.8rem;
+  box-shadow: 0 3px 10px rgba(16, 16, 68, 0.1);
+}
+
+/* Clear brand mark on the translucent navigation bar. */
 .nav-brand-logo {
   display: block !important;
-  height: 3.25rem !important; /* ~52px on mobile */
-  max-height: 3.6rem !important;
+  margin-left: 0 !important;
+  height: 3.35rem !important; /* ~54px on mobile */
+  max-height: 3.7rem !important;
   width: auto !important;
   object-fit: contain;
   transition: all 0.25s ease;
 }
 
 @media (min-width: 640px) {
+  .nav-brand-link {
+    padding: 0.16rem 0.7rem !important;
+  }
+}
+
+@media (min-width: 640px) {
   .nav-brand-logo {
-    height: 4.25rem !important; /* 68px on tablet */
-    max-height: 4.75rem !important;
+    margin-left: 0 !important;
+    height: 4.15rem !important; /* ~66px on tablet */
+    max-height: 4.5rem !important;
   }
 }
 
 @media (min-width: 1024px) {
   .nav-brand-logo {
-    height: 5.25rem !important; /* 84px on desktop */
-    max-height: 5.75rem !important;
+    margin-left: 0 !important;
+    height: 4.75rem !important; /* ~76px on desktop */
+    max-height: 5.1rem !important;
   }
 }
 
@@ -2163,11 +2174,6 @@ laser-line-emerald {
   border: 1px solid transparent;
   transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
   text-decoration: none;
-}
-
-.nav-pill-link:hover {
-  color: #008BD2;
-  background: rgba(255, 255, 255, 0.85);
 }
 
 /* Active Link in Nav Pill - Soft white pill dock with Brand Blue text */
@@ -2363,11 +2369,6 @@ laser-line-emerald {
 
 .navbar-scrolled .nav-pill-link {
   color: #121d45;
-}
-
-.navbar-scrolled .nav-pill-link:hover {
-  background: #f1f5f9;
-  color: #050b20;
 }
 
 .navbar-scrolled .nav-pill-link.active {
