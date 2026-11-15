@@ -2056,48 +2056,39 @@ laser-line-emerald {
   padding-bottom: 0.45rem !important;
 }
 
-/* Floating Header Bar (Transparent floating dock with sleek capsules) */
-.header-glass-dock {
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 9999px;
+/* Floating Header Bar (100% transparent dock across all sections & scroll states) */
+.header-glass-dock,
+.header-glass-dock:hover,
+.navbar-scrolled .header-glass-dock {
+  background: transparent !important;
+  border: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   padding: 0.35rem 0.5rem !important;
-  box-shadow: none;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (min-width: 640px) {
-  .header-glass-dock {
+  .header-glass-dock,
+  .navbar-scrolled .header-glass-dock {
     padding: 0.4rem 0.75rem !important;
   }
 }
 
 @media (min-width: 1024px) {
-  .header-glass-dock {
+  .header-glass-dock,
+  .navbar-scrolled .header-glass-dock {
     padding: 0.45rem 0.95rem !important;
   }
-}
-
-.header-glass-dock:hover {
-  box-shadow: none;
-}
-
-.navbar-scrolled .header-glass-dock {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(209, 220, 235, 0.85);
-  box-shadow:
-    0 10px 30px -4px rgba(16, 16, 68, 0.12),
-    0 4px 12px -2px rgba(16, 16, 68, 0.06);
-  padding: 0.45rem 1.15rem !important;
 }
 
 /* Base logo states & enhanced sizing (Clean transparent floating logo) */
 .nav-brand-logo {
   display: block !important;
-  height: 2.75rem !important; /* 44px on mobile */
-  max-height: 3rem !important;
+  height: 3.25rem !important; /* ~52px on mobile */
+  max-height: 3.6rem !important;
   width: auto !important;
   object-fit: contain;
   transition: all 0.25s ease;
@@ -2105,15 +2096,15 @@ laser-line-emerald {
 
 @media (min-width: 640px) {
   .nav-brand-logo {
-    height: 3.5rem !important; /* 56px on tablet */
-    max-height: 3.85rem !important;
+    height: 4.25rem !important; /* 68px on tablet */
+    max-height: 4.75rem !important;
   }
 }
 
 @media (min-width: 1024px) {
   .nav-brand-logo {
-    height: 4rem !important; /* 64px on desktop */
-    max-height: 4.5rem !important;
+    height: 5.25rem !important; /* 84px on desktop */
+    max-height: 5.75rem !important;
   }
 }
 
