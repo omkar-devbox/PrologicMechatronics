@@ -850,6 +850,102 @@ function initSectorMatrixCarousel() {
 }
 
 /* ==========================================================================
+   Universal Adaptive Hero Background System
+   - Applies per-slide focal points, fit mode, aspect tagging & brightness analysis
+   - Handles image load errors gracefully with default navy fallback
+   ========================================================================== */
+function initAdaptiveHeroBackgrounds(bgSlides: NodeListOf<HTMLElement>) {
+  bgSlides.forEach((slide) => {
+    // 1. Apply configurable focal points (data-focal, data-focal-tablet, data-focal-mobile)
+    const focalDesktop = slide.getAttribute('data-focal');
+    const focalTablet = slide.getAttribute('data-focal-tablet') || focalDesktop;
+    const focalMobile = slide.getAttribute('data-focal-mobile');
+
+    if (focalDesktop) slide.style.setProperty('--hero-focal-desktop', focalDesktop);
+    if (focalTablet) slide.style.setProperty('--hero-focal-tablet', focalTablet);
+    if (focalMobile) slide.style.setProperty('--hero-focal-mobile', focalMobile);
+
+    const img = slide.querySelector<HTMLImageElement>('.hero-slide-img');
+    if (!img) return;
+
+    const analyzeImage = () => {
+      if (!img.naturalWidth || !img.naturalHeight) return;
+
+      // Tag aspect ratio category for responsive styling or diagnostics
+      const ratio = img.naturalWidth / img.naturalHeight;
+      if (ratio < 0.85) {
+        slide.setAttribute('data-aspect', 'portrait');
+        if (!slide.hasAttribute('data-fit')) {
+          slide.setAttribute('data-fit', 'cover');
+        }
+      } else if (ratio <= 1.2) {
+        slide.setAttribute('data-aspect', 'square');
+      } else if (ratio >= 2.1) {
+        slide.setAttribute('data-aspect', 'ultrawide');
+      } else {
+        slide.setAttribute('data-aspect', 'landscape');
+      }
+
+      // Auto-adjust overlay intensity based on left-side + overall perceived luminance
+      const overlayMode = slide.getAttribute('data-overlay') || 'auto';
+      if (overlayMode !== 'auto') return;
+
+      try {
+        const sampleW = 24;
+        const sampleH = 16;
+        const canvas = document.createElement('canvas');
+        canvas.width = sampleW;
+        canvas.height = sampleH;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        if (!ctx) return;
+
+        ctx.drawImage(img, 0, 0, sampleW, sampleH);
+        const { data } = ctx.getImageData(0, 0, sampleW, sampleH);
+
+        let leftLumSum = 0;
+        let leftCount = 0;
+        const leftCols = Math.floor(sampleW * 0.5);
+
+        for (let y = 0; y < sampleH; y++) {
+          for (let x = 0; x < leftCols; x++) {
+            const idx = (y * sampleW + x) * 4;
+            const lum = (0.2126 * data[idx] + 0.7152 * data[idx + 1] + 0.0722 * data[idx + 2]) / 255;
+            leftLumSum += lum;
+            leftCount++;
+          }
+        }
+
+        const avgLeftLum = leftCount > 0 ? leftLumSum / leftCount : 0.45;
+        if (avgLeftLum > 0.6) {
+          slide.setAttribute('data-overlay', 'strong');
+        } else if (avgLeftLum < 0.28) {
+          slide.setAttribute('data-overlay', 'light');
+        } else {
+          slide.setAttribute('data-overlay', 'medium');
+        }
+      } catch {
+        // Cross-origin image without CORS headers: keep default medium gradient safely
+        slide.setAttribute('data-overlay', 'medium');
+      }
+    };
+
+    img.addEventListener('error', () => {
+      slide.classList.add('is-error');
+    });
+
+    if (img.complete) {
+      if (img.naturalWidth === 0) {
+        slide.classList.add('is-error');
+      } else {
+        analyzeImage();
+      }
+    } else {
+      img.addEventListener('load', analyzeImage, { once: true });
+    }
+  });
+}
+
+/* ==========================================================================
    Hero Automated Multi-Image & Data Slider Carousel
    ========================================================================== */
 function initHeroMultiSlider() {
@@ -858,11 +954,14 @@ function initHeroMultiSlider() {
 
   const bgSlides = heroSection.querySelectorAll<HTMLElement>('.hero-slide-bg');
   const contentSlides = heroSection.querySelectorAll<HTMLElement>('.hero-content-slide');
-  const dots = heroSection.querySelectorAll<HTMLButtonElement>('.hero-slider-dot');
+  const tabsContainer = document.getElementById('hero-slider-dots');
+  const dots = heroSection.querySelectorAll<HTMLButtonElement>('.hero-slider-dot, .hero-glass-tab');
   const prevBtn = document.getElementById('hero-prev-btn');
   const nextBtn = document.getElementById('hero-next-btn');
 
   if (bgSlides.length === 0 || contentSlides.length === 0) return;
+
+  initAdaptiveHeroBackgrounds(bgSlides);
 
   let currentIndex = 0;
   const totalSlides = Math.min(bgSlides.length, contentSlides.length);
@@ -872,19 +971,34 @@ function initHeroMultiSlider() {
   function goToSlide(index: number) {
     currentIndex = (index + totalSlides) % totalSlides;
 
-    // Update Background images
+    // Update Background images & warm up next slide image
     bgSlides.forEach((slide, i) => {
       slide.classList.toggle('is-active', i === currentIndex);
     });
+    const nextSlideImg = bgSlides[(currentIndex + 1) % totalSlides]?.querySelector<HTMLImageElement>('.hero-slide-img');
+    if (nextSlideImg && nextSlideImg.loading === 'lazy') {
+      nextSlideImg.loading = 'eager';
+    }
 
     // Update Content Data (Headlines, badges, descriptions, CTAs)
     contentSlides.forEach((slide, i) => {
       slide.classList.toggle('is-active', i === currentIndex);
     });
 
-    // Update Dots indicator
+    // Update Glass Tabs / Dots indicator
     dots.forEach((dot, i) => {
-      dot.classList.toggle('is-active', i === currentIndex);
+      const isActive = i === currentIndex;
+      dot.classList.remove('is-active');
+      if (isActive) {
+        // Force reflow so the progress bar animation restarts cleanly
+        void dot.offsetWidth;
+        dot.classList.add('is-active');
+        if (tabsContainer && tabsContainer.scrollWidth > tabsContainer.clientWidth) {
+          const targetScrollLeft = dot.offsetLeft - (tabsContainer.clientWidth - dot.clientWidth) / 2;
+          tabsContainer.scrollTo({ left: Math.max(0, targetScrollLeft), behavior: 'smooth' });
+        }
+      }
+      dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
     });
   }
 
@@ -926,9 +1040,15 @@ function initHeroMultiSlider() {
     });
   });
 
-  // Pause on user hover over hero section for reading ease
-  heroSection.addEventListener('mouseenter', stopAutoSlide);
-  heroSection.addEventListener('mouseleave', startAutoSlide);
+  // Keep auto-slide synced when tab visibility changes
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stopAutoSlide();
+    } else {
+      goToSlide(currentIndex);
+      startAutoSlide();
+    }
+  });
 
   // Mobile Touch Swipe Navigation (swiping left goes next, swiping right goes prev)
   let touchStartX = 0;
@@ -963,6 +1083,92 @@ function initHeroMultiSlider() {
   startAutoSlide();
 }
 
+/* ==========================================================================
+   Hero Right-Side 3D Left-Right Rotating Customer Carousel
+   ========================================================================== */
+function initHeroCustomerCarousel() {
+  const carousel = document.getElementById('hero-customer-carousel');
+  if (!carousel) return;
+
+  const items = Array.from(carousel.querySelectorAll<HTMLElement>('.hero-cust-item'));
+
+  if (items.length === 0) return;
+
+  let activeIdx = 0;
+  const total = items.length;
+  let timer: ReturnType<typeof setInterval> | null = null;
+  const ROTATE_MS = 2800;
+
+  function render() {
+    items.forEach((item, idx) => {
+      item.classList.remove('is-center', 'is-prev', 'is-next', 'is-far-prev', 'is-far-next', 'is-hidden');
+      const offset = (idx - activeIdx + total) % total;
+
+      if (offset === 0) {
+        item.classList.add('is-center');
+      } else if (offset === 1) {
+        item.classList.add('is-next');
+      } else if (offset === 2) {
+        item.classList.add('is-far-next');
+      } else if (offset === total - 1) {
+        item.classList.add('is-prev');
+      } else if (offset === total - 2) {
+        item.classList.add('is-far-prev');
+      } else {
+        item.classList.add('is-hidden');
+      }
+    });
+  }
+
+  function rotateTo(index: number) {
+    activeIdx = (index + total) % total;
+    render();
+  }
+
+  function startAutoRotate() {
+    stopAutoRotate();
+    timer = setInterval(() => {
+      rotateTo(activeIdx + 1);
+    }, ROTATE_MS);
+  }
+
+  function stopAutoRotate() {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  items.forEach((item, idx) => {
+    item.addEventListener('click', () => {
+      if (idx !== activeIdx) {
+        rotateTo(idx);
+        startAutoRotate();
+      }
+    });
+  });
+
+  carousel.addEventListener('mouseenter', stopAutoRotate);
+  carousel.addEventListener('mouseleave', startAutoRotate);
+
+  let touchStartX = 0;
+  carousel.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].clientX;
+    stopAutoRotate();
+  }, { passive: true });
+
+  carousel.addEventListener('touchend', (e) => {
+    const diffX = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(diffX) > 35) {
+      rotateTo(diffX < 0 ? activeIdx + 1 : activeIdx - 1);
+    }
+    startAutoRotate();
+  }, { passive: true });
+
+  render();
+  startAutoRotate();
+}
+
 /* ===========================================================================
    Home Page Experience Enhancements
    ======================================================================== */
@@ -974,6 +1180,8 @@ function initHomeExperience() {
     let frame: number | null = null;
     let pointerX = 0;
     let pointerY = 0;
+    let mousePctX = 70;
+    let mousePctY = 44;
 
     const updateParallax = () => {
       frame = null;
@@ -981,18 +1189,26 @@ function initHomeExperience() {
       hero.style.setProperty('--hero-parallax-y', `${pointerY * 7}px`);
       hero.style.setProperty('--hero-content-x', `${pointerX * -4}px`);
       hero.style.setProperty('--hero-content-y', `${pointerY * -3}px`);
+      hero.style.setProperty('--hero-mouse-x', `${mousePctX}%`);
+      hero.style.setProperty('--hero-mouse-y', `${mousePctY}%`);
     };
 
     hero.addEventListener('pointermove', (event) => {
       const bounds = hero.getBoundingClientRect();
-      pointerX = (event.clientX - bounds.left) / bounds.width - 0.5;
-      pointerY = (event.clientY - bounds.top) / bounds.height - 0.5;
+      const relX = (event.clientX - bounds.left) / bounds.width;
+      const relY = (event.clientY - bounds.top) / bounds.height;
+      pointerX = relX - 0.5;
+      pointerY = relY - 0.5;
+      mousePctX = Math.max(0, Math.min(100, relX * 100));
+      mousePctY = Math.max(0, Math.min(100, relY * 100));
       if (frame === null) frame = requestAnimationFrame(updateParallax);
     });
 
     hero.addEventListener('pointerleave', () => {
       pointerX = 0;
       pointerY = 0;
+      mousePctX = 70;
+      mousePctY = 44;
       if (frame === null) frame = requestAnimationFrame(updateParallax);
     });
   }
@@ -1026,6 +1242,7 @@ function initHomeExperience() {
 init3DFluidWave();
 initHeroTypewriter();
 initHeroMultiSlider();
+initHeroCustomerCarousel();
 initHomeExperience();
 initNavbarScroll();
 initTestimonialSlider();

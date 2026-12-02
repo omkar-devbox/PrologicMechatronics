@@ -25,8 +25,7 @@
   <meta property="og:title" content="Prologic Mechatronics | Turnkey Industrial Automation & Material Handling" />
   <meta property="og:description"
     content="End-to-end turnkey material handling & industrial automation solutions: Design → Manufacturing → Installation → Commissioning." />
-  <meta property="og:image"
-    content="https://prologicmechatronics.com/images/home/capabilities/assembly-cell.jpg" />
+  <meta property="og:image" content="https://prologicmechatronics.com/images/home/capabilities/assembly-cell.jpg" />
   <meta property="og:site_name" content="Prologic Mechatronics" />
 
   <!-- Fonts (Poppins, Judson, Plus Jakarta Sans, JetBrains Mono) -->
@@ -35,6 +34,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Judson:wght@400;700&family=Poppins:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet" />
+
+  <link rel="preload" as="image" href="/images/home/hero/transfer-car-bus-platform.png" fetchpriority="high" />
 
   <link rel="stylesheet" href="/src/style.css" />
 </head>
@@ -309,257 +310,510 @@
   <main id="main-content" class="flex-1 w-full overflow-x-hidden">
 
     <!-- 1. HERO AUTOMOTIVE CONVEYOR SECTION-->
-    <section class="hero-automotive-stage relative w-full overflow-hidden flex items-center" id="hero-slider-section">
-      <!-- Full-bleed Automotive Assembly Plant Background Slides (Auto-change) -->
+    <section class="hero-automotive-stage relative w-full overflow-hidden" id="hero-slider-section">
+      <!-- Universal Adaptive Hero Background Slides (Supports JPG/PNG/WebP/AVIF, any aspect ratio, configurable focal/fit/overlay) -->
       <div class="hero-automotive-bg" id="hero-bg-container">
-        <!-- Slide 1: Primary Hero Bus / Monorail -->
-        <div class="hero-slide-bg is-active" style="background-image: url('/images/home/hero/hero.png');"></div>
-        <!-- Slide 2: Floor & Overhead Conveyors -->
-        <div class="hero-slide-bg" style="background-image: url('/images/solutions/floor_conveyor_clean.jpg');"></div>
-        <!-- Slide 3: ASRS & High-Bay Automated Warehousing -->
-        <div class="hero-slide-bg" style="background-image: url('/images/solutions/asrs_systems_clean.jpg');"></div>
-        <!-- Slide 4: Electrical Control & Automation -->
-        <div class="hero-slide-bg" style="background-image: url('/images/solutions/electrical_control_clean.jpg');"></div>
+        <!-- Slide 1: Turnkey Automation / Bus Transfer Platform & BIW EMS -->
+        <div class="hero-slide-bg is-active" data-fit="cover" data-focal="center 54%" data-focal-mobile="center 52%"
+          data-overlay="auto">
+          <img class="hero-slide-img" src="/images/home/hero/transfer-car-bus-platform.png"
+            alt="PROLOGIC Bus Transfer Platform and Overhead EMS" loading="eager" fetchpriority="high"
+            decoding="async" />
+        </div>
+        <!-- Slide 2: Tow Chain Conveyors -->
+        <div class="hero-slide-bg" data-fit="cover" data-focal="center 44%" data-focal-mobile="center 42%"
+          data-overlay="auto">
+          <img class="hero-slide-img" src="/images/home/hero/tow-chain-conveyor.png"
+            alt="Heavy-duty Tow Chain Conveyor for commercial trucks" loading="lazy" decoding="async" />
+        </div>
+        <!-- Slide 3: Slat Conveyors -->
+        <div class="hero-slide-bg" data-fit="cover" data-focal="center 44%" data-focal-mobile="center 42%"
+          data-overlay="auto">
+          <img class="hero-slide-img" src="/images/home/hero/slat-conveyor-chassis.png"
+            alt="Automotive Chassis Assembly Line Slat Conveyor" loading="lazy" decoding="async" />
+        </div>
+        <!-- Slide 4: Engine Handling System & Car EMS -->
+        <div class="hero-slide-bg" data-fit="cover" data-focal="center 36%" data-focal-mobile="center 32%"
+          data-overlay="auto">
+          <img class="hero-slide-img" src="/images/home/hero/engine-handling-ems.png"
+            alt="Overhead Electrified Monorail System for Engine Handling" loading="lazy" decoding="async" />
+        </div>
+        <!-- Slide 5: Just in Time Delivery & Lifters-Elevators -->
+        <div class="hero-slide-bg" data-fit="cover" data-focal="center 46%" data-focal-mobile="42% 45%"
+          data-overlay="auto">
+          <img class="hero-slide-img" src="/images/home/hero/just-in-time-delivery.png"
+            alt="Automated Dispatch Dock and Multi-tier Roller Conveyor" loading="lazy" decoding="async" />
+        </div>
+        <!-- Slide 6: Transfer Cars & Turn Tables -->
+        <div class="hero-slide-bg" data-fit="cover" data-focal="center 48%" data-focal-mobile="center 48%"
+          data-overlay="auto">
+          <img class="hero-slide-img" src="/images/home/hero/rail-transfer-car.png"
+            alt="Yellow Industrial Transfer Car on Rails" loading="lazy" decoding="async" />
+        </div>
       </div>
 
-      <!-- Hero Typography, Eyebrow, CTAs & 4 Feature Pillars -->
-      <div class="relative z-10 w-full mx-auto px-4 sm:px-8 lg:px-12 pt-24 sm:pt-32 pb-20 sm:pb-24 md:pb-28">
-        <div class="max-w-2xl text-left relative min-h-[380px] sm:min-h-[420px] md:min-h-[440px] flex flex-col justify-center" id="hero-slides-wrapper">
+      <!-- Cinematic Atmosphere Layers (Vignette, Volumetric Spotlight, Anamorphic Flare, Film Grain) -->
+      <div class="hero-auto-vignette" aria-hidden="true"></div>
+      <div class="hero-auto-spotlight" aria-hidden="true"></div>
+      <div class="hero-auto-flare" aria-hidden="true"></div>
+      <div class="hero-auto-grain" aria-hidden="true"></div>
 
-          <!-- SLIDE 1 CONTENT -->
-          <div class="hero-content-slide is-active" data-slide-index="0">
-            <!-- Eyebrow Badge -->
-            <div class="mb-4 sm:mb-6">
-              <div class="hero-eyebrow-badge">
-                <span class="hero-eyebrow-bar"></span>
-                <span class="text-xs sm:text-[13px] font-semibold text-slate-200 tracking-wide">Industrial Automation Solutions</span>
+      <!-- Hero Typography, Eyebrow, CTAs & 4 Feature Pillars + Right-Side Customer Slider -->
+      <div
+        class="relative z-10 w-full max-w-[1600px] mx-auto flex-1 flex flex-col justify-center px-4 sm:px-8 lg:px-12 pt-20 sm:pt-24 md:pt-28 pb-3 sm:pb-4">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 lg:gap-10 w-full">
+          <!-- Left Column: Slides -->
+          <div class="w-full lg:max-w-2xl">
+            <div
+              class="max-w-2xl text-left relative min-h-[280px] sm:min-h-[320px] md:min-h-[340px] flex flex-col justify-center"
+              id="hero-slides-wrapper">
+
+              <!-- SLIDE 1 CONTENT: Turnkey Automation -->
+              <div class="hero-content-slide is-active" data-slide-index="0">
+                <!-- Eyebrow Badge -->
+                <div class="mb-4 sm:mb-6">
+                  <div class="hero-eyebrow-badge">
+                    <span class="hero-eyebrow-bar"></span>
+                    <span class="text-xs sm:text-[13px] font-semibold text-slate-200 tracking-wide">Turnkey Automation
+                      <span class="text-xs sm:text-[13px] font-semibold text-[#101044] tracking-wide">Turnkey Automation
+                        &bull; Prologic Mechatronics</span>
+                  </div>
+                </div>
+
+                <!-- Main Headline -->
+                <h1
+                  class="text-3xl sm:text-5xl md:text-6xl lg:text-[68px] font-extrabold text-white leading-[1.08] tracking-tight mb-4 sm:mb-5">
+                  class="text-3xl sm:text-5xl md:text-6xl lg:text-[68px] font-extrabold text-[#101044] leading-[1.08]
+                  tracking-tight mb-4 sm:mb-5">
+                  Turnkey Automation<br />
+                  Material Handling<br />
+                  <span class="text-[#00C2FF]">Simplified.</span>
+                  <span class="text-[#008BD2]">Simplified.</span>
+                </h1>
+
+                <!-- Description paragraph -->
+                <p
+                  class="text-xs sm:text-base md:text-lg text-slate-200/90 leading-relaxed max-w-xl mb-6 sm:mb-8 font-normal">
+                  class="text-xs sm:text-base md:text-lg text-slate-600 leading-relaxed max-w-xl mb-6 sm:mb-8
+                  font-normal">
+                  End-to-end automated bus &amp; vehicle assembly lines — integrating Transfer Cars, BIW EMS,
+                  Lifters-Elevators, and PLC/SCADA controls.
+                </p>
+
+                <!-- Action CTA Buttons -->
+                <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+                  <a href="#core-solutions"
+                    class="inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full bg-white text-[#101044] text-xs sm:text-sm font-bold shadow-lg hover:bg-[#F4F7FC] hover:shadow-xl hover:scale-105 transition-all duration-200">
+                    class="inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full bg-[#101044]
+                    text-white text-xs sm:text-sm font-bold shadow-lg hover:bg-[#1a1a66] hover:shadow-xl hover:scale-105
+                    transition-all duration-200">
+                    <span>Explore Solutions</span>
+                    <svg class="w-4 h-4 text-[#101044]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                          d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                      </svg>
+                  </a>
+                  <a href="/contact-us.html"
+                    class="inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full bg-[#008BD2] hover:bg-[#0074b0] text-white text-xs sm:text-sm font-bold shadow-lg hover:shadow-cyan-500/30 hover:scale-105 transition-all duration-200">
+                    <span>Get a Quote</span>
+                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
+                        d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <!-- SLIDE 2 CONTENT: Tow Chain Conveyors -->
+              <div class="hero-content-slide" data-slide-index="1">
+                <div class="mb-4 sm:mb-6">
+                  <div class="hero-eyebrow-badge">
+                    <span class="hero-eyebrow-bar"></span>
+                    <span class="text-xs sm:text-[13px] font-semibold text-slate-200 tracking-wide">Heavy-Duty Floor
+                      <span class="text-xs sm:text-[13px] font-semibold text-[#101044] tracking-wide">Heavy-Duty Floor
+                        Transport</span>
+                  </div>
+                </div>
+
+                <h2
+                  class="text-3xl sm:text-5xl md:text-6xl lg:text-[68px] font-extrabold text-white leading-[1.08] tracking-tight mb-4 sm:mb-5">
+                  class="text-3xl sm:text-5xl md:text-6xl lg:text-[68px] font-extrabold text-[#101044] leading-[1.08]
+                  tracking-tight mb-4 sm:mb-5">
+                  Tow Chain<br />
+                  Conveyors<br />
+                  <span class="text-[#00C2FF]">For Heavy Vehicles.</span>
+                  <span class="text-[#008BD2]">For Heavy Vehicles.</span>
+                </h2>
+
+                <p
+                  class="text-xs sm:text-base md:text-lg text-slate-200/90 leading-relaxed max-w-xl mb-6 sm:mb-8 font-normal">
+                  class="text-xs sm:text-base md:text-lg text-slate-600 leading-relaxed max-w-xl mb-6 sm:mb-8
+                  font-normal">
+                  Precision floor-mounted tow chain conveyors engineered for commercial trucks, buses, and continuous
+                  chassis assembly lines.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+                  <a href="/solutions.html#floor-conveyors"
+                    class="inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full bg-white text-[#101044] text-xs sm:text-sm font-bold shadow-lg hover:bg-[#F4F7FC] hover:shadow-xl hover:scale-105 transition-all duration-200">
+                    class="inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full bg-[#101044]
+                    text-white text-xs sm:text-sm font-bold shadow-lg hover:bg-[#1a1a66] hover:shadow-xl hover:scale-105
+                    transition-all duration-200">
+                    <span>Explore Floor Conveyors</span>
+                    <svg class="w-4 h-4 text-[#101044]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                          d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                      </svg>
+                  </a>
+                  <a href="/contact-us.html"
+                    class="inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full bg-[#008BD2] hover:bg-[#0074b0] text-white text-xs sm:text-sm font-bold shadow-lg hover:shadow-cyan-500/30 hover:scale-105 transition-all duration-200">
+                    <span>Request Custom Layout</span>
+                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
+                        d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <!-- SLIDE 3 CONTENT: Slat Conveyors -->
+              <div class="hero-content-slide" data-slide-index="2">
+                <div class="mb-4 sm:mb-6">
+                  <div class="hero-eyebrow-badge">
+                    <span class="hero-eyebrow-bar"></span>
+                    <span class="text-xs sm:text-[13px] font-semibold text-slate-200 tracking-wide">Automotive Assembly
+                      <span class="text-xs sm:text-[13px] font-semibold text-[#101044] tracking-wide">Automotive
+                        Assembly
+                        Lines</span>
+                  </div>
+                </div>
+
+                <h2
+                  class="text-3xl sm:text-5xl md:text-6xl lg:text-[68px] font-extrabold text-white leading-[1.08] tracking-tight mb-4 sm:mb-5">
+                  class="text-3xl sm:text-5xl md:text-6xl lg:text-[68px] font-extrabold text-[#101044] leading-[1.08]
+                  tracking-tight mb-4 sm:mb-5">
+                  Slat Conveyors<br />
+                  &amp; Chassis<br />
+                  <span class="text-[#00C2FF]">Assembly Lines.</span>
+                  <span class="text-[#008BD2]">Assembly Lines.</span>
+                </h2>
+
+                <p
+                  class="text-xs sm:text-base md:text-lg text-slate-200/90 leading-relaxed max-w-xl mb-6 sm:mb-8 font-normal">
+                  class="text-xs sm:text-base md:text-lg text-slate-600 leading-relaxed max-w-xl mb-6 sm:mb-8
+                  font-normal">
+                  Synchronized heavy-duty slat conveyors built for smooth, ergonomic automotive trim, chassis, and final
+                  assembly operations.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+                  <a href="/solutions.html#floor-conveyors"
+                    class="inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full bg-white text-[#101044] text-xs sm:text-sm font-bold shadow-lg hover:bg-[#F4F7FC] hover:shadow-xl hover:scale-105 transition-all duration-200">
+                    class="inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full bg-[#101044]
+                    text-white text-xs sm:text-sm font-bold shadow-lg hover:bg-[#1a1a66] hover:shadow-xl hover:scale-105
+                    transition-all duration-200">
+                    <span>View Slat Conveyors</span>
+                    <svg class="w-4 h-4 text-[#101044]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                          d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                      </svg>
+                  </a>
+                  <a href="/contact-us.html"
+                    class="inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full bg-[#008BD2] hover:bg-[#0074b0] text-white text-xs sm:text-sm font-bold shadow-lg hover:shadow-cyan-500/30 hover:scale-105 transition-all duration-200">
+                    <span>Get a Quote</span>
+                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
+                        d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <!-- SLIDE 4 CONTENT: Engine Handling System & Car EMS -->
+              <div class="hero-content-slide" data-slide-index="3">
+                <div class="mb-4 sm:mb-6">
+                  <div class="hero-eyebrow-badge">
+                    <span class="hero-eyebrow-bar"></span>
+                    <span class="text-xs sm:text-[13px] font-semibold text-slate-200 tracking-wide">Car EMS &amp;
+                      Overhead
+                      <span class="text-xs sm:text-[13px] font-semibold text-[#101044] tracking-wide">Car EMS &amp;
+                        Overhead
+                        Monorail</span>
+                  </div>
+                </div>
+
+                <h2
+                  class="text-3xl sm:text-5xl md:text-6xl lg:text-[68px] font-extrabold text-white leading-[1.08] tracking-tight mb-4 sm:mb-5">
+                  class="text-3xl sm:text-5xl md:text-6xl lg:text-[68px] font-extrabold text-[#101044] leading-[1.08]
+                  tracking-tight mb-4 sm:mb-5">
+                  Engine Handling<br />
+                  &amp; Car EMS<br />
+                  <span class="text-[#00C2FF]">Systems.</span>
+                  <span class="text-[#008BD2]">Systems.</span>
+                </h2>
+
+                <p
+                  class="text-xs sm:text-base md:text-lg text-slate-200/90 leading-relaxed max-w-xl mb-6 sm:mb-8 font-normal">
+                  class="text-xs sm:text-base md:text-lg text-slate-600 leading-relaxed max-w-xl mb-6 sm:mb-8
+                  font-normal">
+                  Electrified Monorail Systems (EMS/EHB) with intelligent carrier panels for high-speed engine decking,
+                  BIW
+                  transfer, and powertrain delivery.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+                  <a href="/solutions.html#ems-ebs"
+                    class="inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full bg-white text-[#101044] text-xs sm:text-sm font-bold shadow-lg hover:bg-[#F4F7FC] hover:shadow-xl hover:scale-105 transition-all duration-200">
+                    class="inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full bg-[#101044]
+                    text-white text-xs sm:text-sm font-bold shadow-lg hover:bg-[#1a1a66] hover:shadow-xl hover:scale-105
+                    transition-all duration-200">
+                    <span>Explore EMS &amp; EBS</span>
+                    <svg class="w-4 h-4 text-[#101044]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                          d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                      </svg>
+                  </a>
+                  <a href="/contact-us.html"
+                    class="inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full bg-[#008BD2] hover:bg-[#0074b0] text-white text-xs sm:text-sm font-bold shadow-lg hover:shadow-cyan-500/30 hover:scale-105 transition-all duration-200">
+                    <span>Consult Our Engineers</span>
+                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
+                        d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <!-- SLIDE 5 CONTENT: Just in Time Delivery & Lifters-Elevators -->
+              <div class="hero-content-slide" data-slide-index="4">
+                <div class="mb-4 sm:mb-6">
+                  <div class="hero-eyebrow-badge">
+                    <span class="hero-eyebrow-bar"></span>
+                    <span class="text-xs sm:text-[13px] font-semibold text-slate-200 tracking-wide">Lifters-Elevators
+                      &amp;
+                      <span class="text-xs sm:text-[13px] font-semibold text-[#101044] tracking-wide">Lifters-Elevators
+                        &amp;
+                        Dispatch</span>
+                  </div>
+                </div>
+
+                <h2
+                  class="text-3xl sm:text-5xl md:text-6xl lg:text-[68px] font-extrabold text-white leading-[1.08] tracking-tight mb-4 sm:mb-5">
+                  class="text-3xl sm:text-5xl md:text-6xl lg:text-[68px] font-extrabold text-[#101044] leading-[1.08]
+                  tracking-tight mb-4 sm:mb-5">
+                  Just in Time<br />
+                  Delivery<br />
+                  <span class="text-[#00C2FF]">Systems.</span>
+                  <span class="text-[#008BD2]">Systems.</span>
+                </h2>
+
+                <p
+                  class="text-xs sm:text-base md:text-lg text-slate-200/90 leading-relaxed max-w-xl mb-6 sm:mb-8 font-normal">
+                  class="text-xs sm:text-base md:text-lg text-slate-600 leading-relaxed max-w-xl mb-6 sm:mb-8
+                  font-normal">
+                  Multi-tier automated dispatch docks, vertical lifters, elevators, and roller conveyors synchronized
+                  for
+                  zero-delay JIT line feeding.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+                  <a href="/solutions.html#jit-systems"
+                    class="inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full bg-white text-[#101044] text-xs sm:text-sm font-bold shadow-lg hover:bg-[#F4F7FC] hover:shadow-xl hover:scale-105 transition-all duration-200">
+                    class="inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full bg-[#101044]
+                    text-white text-xs sm:text-sm font-bold shadow-lg hover:bg-[#1a1a66] hover:shadow-xl hover:scale-105
+                    transition-all duration-200">
+                    <span>Explore JIT Systems</span>
+                    <svg class="w-4 h-4 text-[#101044]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                          d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                      </svg>
+                  </a>
+                  <a href="/contact-us.html"
+                    class="inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full bg-[#008BD2] hover:bg-[#0074b0] text-white text-xs sm:text-sm font-bold shadow-lg hover:shadow-cyan-500/30 hover:scale-105 transition-all duration-200">
+                    <span>Get a Quote</span>
+                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
+                        d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <!-- SLIDE 6 CONTENT: Transfer Cars & Turn Tables -->
+              <div class="hero-content-slide" data-slide-index="5">
+                <div class="mb-4 sm:mb-6">
+                  <div class="hero-eyebrow-badge">
+                    <span class="hero-eyebrow-bar"></span>
+                    <span class="text-xs sm:text-[13px] font-semibold text-slate-200 tracking-wide">Cross-Bay Material
+                      <span class="text-xs sm:text-[13px] font-semibold text-[#101044] tracking-wide">Cross-Bay Material
+                        Transfer</span>
+                  </div>
+                </div>
+
+                <h2
+                  class="text-3xl sm:text-5xl md:text-6xl lg:text-[68px] font-extrabold text-white leading-[1.08] tracking-tight mb-4 sm:mb-5">
+                  class="text-3xl sm:text-5xl md:text-6xl lg:text-[68px] font-extrabold text-[#101044] leading-[1.08]
+                  tracking-tight mb-4 sm:mb-5">
+                  Transfer Cars<br />
+                  &amp; Turn Tables<br />
+                  <span class="text-[#00C2FF]">On Rails.</span>
+                  <span class="text-[#008BD2]">On Rails.</span>
+                </h2>
+
+                <p
+                  class="text-xs sm:text-base md:text-lg text-slate-200/90 leading-relaxed max-w-xl mb-6 sm:mb-8 font-normal">
+                  class="text-xs sm:text-base md:text-lg text-slate-600 leading-relaxed max-w-xl mb-6 sm:mb-8
+                  font-normal">
+                  Heavy-duty rail-guided transfer cars, pop-up units, and precision turntables for seamless cross-bay
+                  vehicle and pallet routing.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+                  <a href="/solutions.html#transfer-cars"
+                    class="inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full bg-white text-[#101044] text-xs sm:text-sm font-bold shadow-lg hover:bg-[#F4F7FC] hover:shadow-xl hover:scale-105 transition-all duration-200">
+                    class="inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full bg-[#101044]
+                    text-white text-xs sm:text-sm font-bold shadow-lg hover:bg-[#1a1a66] hover:shadow-xl hover:scale-105
+                    transition-all duration-200">
+                    <span>Explore Transfer Cars</span>
+                    <svg class="w-4 h-4 text-[#101044]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                          d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                      </svg>
+                  </a>
+                  <a href="/contact-us.html"
+                    class="inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full bg-[#008BD2] hover:bg-[#0074b0] text-white text-xs sm:text-sm font-bold shadow-lg hover:shadow-cyan-500/30 hover:scale-105 transition-all duration-200">
+                    <span>Consult Our Engineers</span>
+                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
+                        d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Right Column: 3D Left-Right Rotating Customer Carousel -->
+          <div class="hero-customer-card w-full" id="hero-customer-carousel">
+            <div class="flex items-center justify-between gap-2 pb-1.5 mb-1.5 border-b border-white/15">
+              <div class="flex items-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-[#00C2FF] shadow-[0_0_8px_#00C2FF]"></span>
+                <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white/95 drop-shadow">Valued
+                  Clients</span>
+              </div>
+              <a href="#clients"
+                class="text-[11px] font-semibold text-[#00C2FF] hover:text-white transition-colors whitespace-nowrap drop-shadow">
+                All Partners &rarr;
+              </a>
+            </div>
+
+            <div class="hero-cust-stage">
+              <div class="hero-cust-track">
+                <div class="hero-cust-item is-center" data-cust-index="0">
+                  <img src="/images/home/clients/client-5.png" alt="TATA Motors" />
+                  <span class="hero-cust-name">TATA Motors</span>
+                </div>
+                <div class="hero-cust-item is-next" data-cust-index="1">
+                  <img src="/images/home/clients/client-7.png" alt="Mahindra" />
+                  <span class="hero-cust-name">Mahindra</span>
+                </div>
+                <div class="hero-cust-item is-far-next" data-cust-index="2">
+                  <img src="/images/home/clients/client-4.png" alt="Eicher Motors" />
+                  <span class="hero-cust-name">Eicher Motors</span>
+                </div>
+                <div class="hero-cust-item is-hidden" data-cust-index="3">
+                  <img src="/images/home/clients/client-9.png" alt="Ashok Leyland" />
+                  <span class="hero-cust-name">Ashok Leyland</span>
+                </div>
+                <div class="hero-cust-item is-hidden" data-cust-index="4">
+                  <img src="/images/home/clients/client-8.png" alt="FCA / Stellantis" />
+                  <span class="hero-cust-name">FCA / Stellantis</span>
+                </div>
+                <div class="hero-cust-item is-hidden" data-cust-index="5">
+                  <img src="/images/home/clients/client-11.png" alt="Force Motors" />
+                  <span class="hero-cust-name">Force Motors</span>
+                </div>
+                <div class="hero-cust-item is-hidden" data-cust-index="6">
+                  <img src="/images/home/clients/client-12.png" alt="Volkswagen" />
+                  <span class="hero-cust-name">Volkswagen</span>
+                </div>
+                <div class="hero-cust-item is-far-prev" data-cust-index="7">
+                  <img src="/images/home/clients/client-6.png" alt="PSA Peugeot Citroën" />
+                  <span class="hero-cust-name">PSA Peugeot</span>
+                </div>
+                <div class="hero-cust-item is-prev" data-cust-index="8">
+                  <img src="/images/home/clients/client-10.png" alt="Bridgestone" />
+                  <span class="hero-cust-name">Bridgestone</span>
+                </div>
               </div>
             </div>
-
-            <!-- Main Headline -->
-            <h1 class="text-3xl sm:text-5xl md:text-6xl lg:text-[68px] font-extrabold text-white leading-[1.08] tracking-tight mb-4 sm:mb-5">
-              We Make<br />
-              Material Handling<br />
-              <span class="text-[#00C2FF]">Simple.</span>
-            </h1>
-
-            <!-- Description paragraph -->
-            <p class="text-xs sm:text-base md:text-lg text-slate-200/90 leading-relaxed max-w-xl mb-6 sm:mb-8 font-normal">
-              From conveyors to complete automation, we design, build and deliver reliable material handling solutions for modern manufacturing.
-            </p>
-
-            <!-- Action CTA Buttons -->
-            <div class="flex flex-wrap items-center gap-3 sm:gap-4 mb-6 sm:mb-10">
-              <a href="#core-solutions" class="inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full bg-white text-[#101044] text-xs sm:text-sm font-bold shadow-lg hover:bg-[#F4F7FC] hover:shadow-xl hover:scale-105 transition-all duration-200">
-                <span>Explore Solutions</span>
-                <svg class="w-4 h-4 text-[#101044]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </a>
-              <a href="/contact-us.html" class="inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full bg-[#008BD2] hover:bg-[#0074b0] text-white text-xs sm:text-sm font-bold shadow-lg hover:shadow-cyan-500/30 hover:scale-105 transition-all duration-200">
-                <span>Get a Quote</span>
-                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
-                </svg>
-              </a>
-            </div>
-          </div>
-
-          <!-- SLIDE 2 CONTENT -->
-          <div class="hero-content-slide" data-slide-index="1">
-            <div class="mb-4 sm:mb-6">
-              <div class="hero-eyebrow-badge">
-                <span class="hero-eyebrow-bar"></span>
-                <span class="text-xs sm:text-[13px] font-semibold text-slate-200 tracking-wide">Turnkey Conveyor Engineering</span>
-              </div>
-            </div>
-
-            <h2 class="text-3xl sm:text-5xl md:text-6xl lg:text-[68px] font-extrabold text-white leading-[1.08] tracking-tight mb-4 sm:mb-5">
-              High-Speed<br />
-              EMS &amp; Floor Conveyors<br />
-              <span class="text-[#00C2FF]">Engineered for Scale.</span>
-            </h2>
-
-            <p class="text-xs sm:text-base md:text-lg text-slate-200/90 leading-relaxed max-w-xl mb-6 sm:mb-8 font-normal">
-              Heavy-duty electrified monorails, overhead forged chains, and automated floor conveyor systems built for maximum automotive uptime.
-            </p>
-
-            <div class="flex flex-wrap items-center gap-3 sm:gap-4 mb-6 sm:mb-10">
-              <a href="/solutions.html#ems-ebs" class="inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full bg-white text-[#101044] text-xs sm:text-sm font-bold shadow-lg hover:bg-[#F4F7FC] hover:shadow-xl hover:scale-105 transition-all duration-200">
-                <span>View Conveyor Systems</span>
-                <svg class="w-4 h-4 text-[#101044]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </a>
-              <a href="/contact-us.html" class="inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full bg-[#008BD2] hover:bg-[#0074b0] text-white text-xs sm:text-sm font-bold shadow-lg hover:shadow-cyan-500/30 hover:scale-105 transition-all duration-200">
-                <span>Request Custom Layout</span>
-                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </a>
-            </div>
-          </div>
-
-          <!-- SLIDE 3 CONTENT -->
-          <div class="hero-content-slide" data-slide-index="2">
-            <div class="mb-4 sm:mb-6">
-              <div class="hero-eyebrow-badge">
-                <span class="hero-eyebrow-bar"></span>
-                <span class="text-xs sm:text-[13px] font-semibold text-slate-200 tracking-wide">Intelligent Storage &amp; Logistics</span>
-              </div>
-            </div>
-
-            <h2 class="text-3xl sm:text-5xl md:text-6xl lg:text-[68px] font-extrabold text-white leading-[1.08] tracking-tight mb-4 sm:mb-5">
-              Automated Storage<br />
-              &amp; Retrieval Systems<br />
-              <span class="text-[#00C2FF]">(ASRS).</span>
-            </h2>
-
-            <p class="text-xs sm:text-base md:text-lg text-slate-200/90 leading-relaxed max-w-xl mb-6 sm:mb-8 font-normal">
-              Maximize footprint utilization, speed up inventory buffering, and achieve precision transfer with high-bay stacker cranes &amp; shuttle cars.
-            </p>
-
-            <div class="flex flex-wrap items-center gap-3 sm:gap-4 mb-6 sm:mb-10">
-              <a href="/solutions.html#asrs-systems" class="inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full bg-white text-[#101044] text-xs sm:text-sm font-bold shadow-lg hover:bg-[#F4F7FC] hover:shadow-xl hover:scale-105 transition-all duration-200">
-                <span>Explore ASRS Stacker</span>
-                <svg class="w-4 h-4 text-[#101044]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </a>
-              <a href="/contact-us.html" class="inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full bg-[#008BD2] hover:bg-[#0074b0] text-white text-xs sm:text-sm font-bold shadow-lg hover:shadow-cyan-500/30 hover:scale-105 transition-all duration-200">
-                <span>Get a Quote</span>
-                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
-                </svg>
-              </a>
-            </div>
-          </div>
-
-          <!-- SLIDE 4 CONTENT -->
-          <div class="hero-content-slide" data-slide-index="3">
-            <div class="mb-4 sm:mb-6">
-              <div class="hero-eyebrow-badge">
-                <span class="hero-eyebrow-bar"></span>
-                <span class="text-xs sm:text-[13px] font-semibold text-slate-200 tracking-wide">Electrical &amp; Control Automation</span>
-              </div>
-            </div>
-
-            <h2 class="text-3xl sm:text-5xl md:text-6xl lg:text-[68px] font-extrabold text-white leading-[1.08] tracking-tight mb-4 sm:mb-5">
-              Smart PLC / SCADA<br />
-              &amp; Industry 4.0<br />
-              <span class="text-[#00C2FF]">Integration.</span>
-            </h2>
-
-            <p class="text-xs sm:text-base md:text-lg text-slate-200/90 leading-relaxed max-w-xl mb-6 sm:mb-8 font-normal">
-              End-to-end electrical architecture, safety interlocks, synchronized lifters, and real-time SCADA dashboards for connected manufacturing.
-            </p>
-
-            <div class="flex flex-wrap items-center gap-3 sm:gap-4 mb-6 sm:mb-10">
-              <a href="/solutions.html#electrical-automation" class="inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full bg-white text-[#101044] text-xs sm:text-sm font-bold shadow-lg hover:bg-[#F4F7FC] hover:shadow-xl hover:scale-105 transition-all duration-200">
-                <span>View Automation Tech</span>
-                <svg class="w-4 h-4 text-[#101044]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </a>
-              <a href="/contact-us.html" class="inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full bg-[#008BD2] hover:bg-[#0074b0] text-white text-xs sm:text-sm font-bold shadow-lg hover:shadow-cyan-500/30 hover:scale-105 transition-all duration-200">
-                <span>Consult Our Engineers</span>
-                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </a>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- 4 Feature Pillars (Conveyor Systems, Control & Automation, Custom Engineering, Project Support) -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6 pt-4 sm:pt-6 mt-3 sm:mt-4 border-t border-white/10 max-w-2xl">
-          <!-- 1. Conveyor Systems -->
-          <div class="hero-pillar-item">
-            <div class="hero-pillar-icon">
-              <svg class="w-5 h-5 text-[#00C2FF]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M3 13h18M5 17h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2zm2 0v2m10-2v2" />
-              </svg>
-            </div>
-            <span class="text-xs leading-tight">Conveyor<br />Systems</span>
-          </div>
-
-          <!-- 2. Control & Automation -->
-          <div class="hero-pillar-item">
-            <div class="hero-pillar-icon">
-              <svg class="w-5 h-5 text-[#00C2FF]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
-              </svg>
-            </div>
-            <span class="text-xs leading-tight">Control &amp;<br />Automation</span>
-          </div>
-
-          <!-- 3. Custom Engineering -->
-          <div class="hero-pillar-item">
-            <div class="hero-pillar-icon">
-              <svg class="w-5 h-5 text-[#00C2FF]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
-            </div>
-            <span class="text-xs leading-tight">Custom<br />Engineering</span>
-          </div>
-
-          <!-- 4. Project Support -->
-          <div class="hero-pillar-item">
-            <div class="hero-pillar-icon">
-              <svg class="w-5 h-5 text-[#00C2FF]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
-              </svg>
-            </div>
-            <span class="text-xs leading-tight">Project<br />Support</span>
           </div>
         </div>
 
       </div>
 
-      <!-- Slider Controls: Bottom Center Matching Screenshot -->
-      <div class="hero-slider-controls">
-        <!-- Dash/Bar Indicator Dots -->
-        <div class="flex items-center gap-2.5" id="hero-slider-dots">
-          <button type="button" class="hero-slider-dot is-active" data-slide-target="0" aria-label="Slide 1"></button>
-          <button type="button" class="hero-slider-dot" data-slide-target="1" aria-label="Slide 2"></button>
-          <button type="button" class="hero-slider-dot" data-slide-target="2" aria-label="Slide 3"></button>
-          <button type="button" class="hero-slider-dot" data-slide-target="3" aria-label="Slide 4"></button>
-        </div>
+      <!-- Bottom Glass Tab Bar -->
+      <div class="hero-glass-bar-wrap">
+        <div class="hero-glass-bar">
+          <div class="hero-glass-tabs" id="hero-slider-dots" role="tablist" aria-label="Hero Automation Solutions">
+            <button type="button" class="hero-glass-tab is-active" data-slide-target="0" role="tab"
+              aria-selected="true">
+              <span class="hero-glass-tab-num">01</span>
+              <span class="hero-glass-tab-label">Turnkey Automation</span>
+              <span class="hero-glass-tab-progress" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="hero-glass-tab" data-slide-target="1" role="tab" aria-selected="false">
+              <span class="hero-glass-tab-num">02</span>
+              <span class="hero-glass-tab-label">Tow Chain Conveyors</span>
+              <span class="hero-glass-tab-progress" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="hero-glass-tab" data-slide-target="2" role="tab" aria-selected="false">
+              <span class="hero-glass-tab-num">03</span>
+              <span class="hero-glass-tab-label">Slat Conveyors</span>
+              <span class="hero-glass-tab-progress" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="hero-glass-tab" data-slide-target="3" role="tab" aria-selected="false">
+              <span class="hero-glass-tab-num">04</span>
+              <span class="hero-glass-tab-label">Engine Handling &amp; EMS</span>
+              <span class="hero-glass-tab-progress" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="hero-glass-tab" data-slide-target="4" role="tab" aria-selected="false">
+              <span class="hero-glass-tab-num">05</span>
+              <span class="hero-glass-tab-label">Just in Time Delivery</span>
+              <span class="hero-glass-tab-progress" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="hero-glass-tab" data-slide-target="5" role="tab" aria-selected="false">
+              <span class="hero-glass-tab-num">06</span>
+              <span class="hero-glass-tab-label">Transfer Cars &amp; Turntables</span>
+              <span class="hero-glass-tab-progress" aria-hidden="true"></span>
+            </button>
+          </div>
 
-        <!-- Prev / Next Arrow Buttons -->
-        <div class="flex items-center gap-2.5">
-          <button type="button" id="hero-prev-btn" class="hero-arrow-btn" aria-label="Previous Slide">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
-          <button type="button" id="hero-next-btn" class="hero-arrow-btn hero-arrow-btn-next" aria-label="Next Slide">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
+          <!-- Prev / Next Arrow Buttons -->
+          <div class="hero-glass-arrows">
+            <button type="button" id="hero-prev-btn" class="hero-arrow-btn" aria-label="Previous Slide">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button type="button" id="hero-next-btn" class="hero-arrow-btn hero-arrow-btn-next" aria-label="Next Slide">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
 
       <!-- Glowing Cyan-Green Wave Ribbon at the bottom -->
       <div class="hero-bottom-wave"></div>
-
-      <!-- A quiet cue that invites visitors into the page without competing with the slider controls. -->
-      <a class="hero-scroll-cue" href="#about" aria-label="Scroll to company overview">
-        <span>Explore</span>
-        <span class="hero-scroll-cue-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-            <path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
-          </svg>
-        </span>
-      </a>
     </section>
 
     <!-- 2. ABOUT / COMPANY INTRODUCTION -->
@@ -1204,7 +1458,7 @@
           <div
             class="group relative rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col">
             <div class="relative h-48 overflow-hidden bg-slate-900">
-              <img src="/images/home/hero/hero-bus.jpg" alt="Automotive Industry Automation"
+              <img src="/images/home/hero/transfer-car-bus-platform.png" alt="Automotive Industry Automation"
                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-90 group-hover:opacity-100" />
               <div class="absolute inset-0 bg-gradient-to-t from-[#0A1445]/90 via-transparent to-transparent"></div>
               <span
@@ -1861,7 +2115,8 @@
     </section>
 
     <!-- 07. WHY CHOOSE PROLOGIC -->
-    <section id="why-choose" class="turnkey-section relative overflow-hidden py-8 md:py-10 border-b border-slate-200 bg-[#E9EEF7]">
+    <section id="why-choose"
+      class="turnkey-section relative overflow-hidden py-8 md:py-10 border-b border-slate-200 bg-[#E9EEF7]">
       <div class="mx-auto px-4 sm:px-6 lg:px-8">
 
         <!-- Top Banner Row: Left Header & Narrative + Right Angled Industrial Photo -->
