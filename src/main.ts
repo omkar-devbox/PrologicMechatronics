@@ -851,8 +851,8 @@ function initSectorMatrixCarousel() {
 
 /* ==========================================================================
    Universal Adaptive Hero Background System
-   - Applies per-slide focal points, fit mode, aspect tagging & brightness analysis
-   - Handles image load errors gracefully with default navy fallback
+   - Applies per-slide focal points, fit mode & aspect tagging
+   - Handles image load errors gracefully with uniform light fallback
    ========================================================================== */
 function initAdaptiveHeroBackgrounds(bgSlides: NodeListOf<HTMLElement>) {
   bgSlides.forEach((slide) => {
@@ -884,48 +884,6 @@ function initAdaptiveHeroBackgrounds(bgSlides: NodeListOf<HTMLElement>) {
         slide.setAttribute('data-aspect', 'ultrawide');
       } else {
         slide.setAttribute('data-aspect', 'landscape');
-      }
-
-      // Auto-adjust overlay intensity based on left-side + overall perceived luminance
-      const overlayMode = slide.getAttribute('data-overlay') || 'auto';
-      if (overlayMode !== 'auto') return;
-
-      try {
-        const sampleW = 24;
-        const sampleH = 16;
-        const canvas = document.createElement('canvas');
-        canvas.width = sampleW;
-        canvas.height = sampleH;
-        const ctx = canvas.getContext('2d', { willReadFrequently: true });
-        if (!ctx) return;
-
-        ctx.drawImage(img, 0, 0, sampleW, sampleH);
-        const { data } = ctx.getImageData(0, 0, sampleW, sampleH);
-
-        let leftLumSum = 0;
-        let leftCount = 0;
-        const leftCols = Math.floor(sampleW * 0.5);
-
-        for (let y = 0; y < sampleH; y++) {
-          for (let x = 0; x < leftCols; x++) {
-            const idx = (y * sampleW + x) * 4;
-            const lum = (0.2126 * data[idx] + 0.7152 * data[idx + 1] + 0.0722 * data[idx + 2]) / 255;
-            leftLumSum += lum;
-            leftCount++;
-          }
-        }
-
-        const avgLeftLum = leftCount > 0 ? leftLumSum / leftCount : 0.45;
-        if (avgLeftLum > 0.6) {
-          slide.setAttribute('data-overlay', 'strong');
-        } else if (avgLeftLum < 0.28) {
-          slide.setAttribute('data-overlay', 'light');
-        } else {
-          slide.setAttribute('data-overlay', 'medium');
-        }
-      } catch {
-        // Cross-origin image without CORS headers: keep default medium gradient safely
-        slide.setAttribute('data-overlay', 'medium');
       }
     };
 
@@ -963,10 +921,19 @@ function initHeroMultiSlider() {
 
   initAdaptiveHeroBackgrounds(bgSlides);
 
+  // Pre-warm all hero slide images so left content & right product photo always switch in sync
+  bgSlides.forEach((slide) => {
+    const img = slide.querySelector<HTMLImageElement>('.hero-slide-img');
+    if (img && img.loading === 'lazy') {
+      img.loading = 'eager';
+    }
+  });
+
   let currentIndex = 0;
   const totalSlides = Math.min(bgSlides.length, contentSlides.length);
   let slideTimer: ReturnType<typeof setInterval> | null = null;
-  const SLIDE_INTERVAL = 5000; // 5 seconds per slide for comfortable mobile reading
+  const SLIDE_INTERVAL = 2000;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function goToSlide(index: number) {
     currentIndex = (index + totalSlides) % totalSlides;
@@ -982,7 +949,10 @@ function initHeroMultiSlider() {
 
     // Update Content Data (Headlines, badges, descriptions, CTAs)
     contentSlides.forEach((slide, i) => {
-      slide.classList.toggle('is-active', i === currentIndex);
+      const isActive = i === currentIndex;
+      slide.classList.toggle('is-active', isActive);
+      slide.inert = !isActive;
+      slide.setAttribute('aria-hidden', String(!isActive));
     });
 
     // Update Glass Tabs / Dots indicator
@@ -1004,6 +974,7 @@ function initHeroMultiSlider() {
 
   function startAutoSlide() {
     stopAutoSlide();
+    if (reducedMotion.matches || document.hidden) return;
     slideTimer = setInterval(() => {
       goToSlide(currentIndex + 1);
     }, SLIDE_INTERVAL);
@@ -1015,6 +986,8 @@ function initHeroMultiSlider() {
       slideTimer = null;
     }
   }
+
+  reducedMotion.addEventListener('change', startAutoSlide);
 
   // Next & Prev button clicks
   if (nextBtn) {
@@ -1084,89 +1057,129 @@ function initHeroMultiSlider() {
 }
 
 /* ==========================================================================
-   Hero Right-Side 3D Left-Right Rotating Customer Carousel
+   Hero Smooth Continuous 3D Round Customer Carousel
    ========================================================================== */
 function initHeroCustomerCarousel() {
   const carousel = document.getElementById('hero-customer-carousel');
   if (!carousel) return;
 
   const items = Array.from(carousel.querySelectorAll<HTMLElement>('.hero-cust-item'));
-
   if (items.length === 0) return;
 
-  let activeIdx = 0;
   const total = items.length;
-  let timer: ReturnType<typeof setInterval> | null = null;
-  const ROTATE_MS = 2800;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function render() {
+  // Integer phase centers 3 cards symmetrically at the front (center + left + right)
+  let phase = 0;
+  let targetOffset: number | null = null;
+  let isPaused = false;
+  let lastTime = performance.now();
+  const CARDS_PER_SEC = 0.55;
+
+  function renderFrame() {
+    const isDesktop = window.innerWidth >= 640;
+    const stageWidth = carousel!.clientWidth;
+    const radiusX = isDesktop
+      ? Math.max(265, Math.min(340, stageWidth * 0.46))
+      : Math.max(155, stageWidth * 0.43);
+    const radiusZ = isDesktop ? 150 : 120;
+    // +0.5 centers 4 cards symmetrically at the front (-1.5, -0.5, +0.5, +1.5)
+    const centerPhase = phase + 0.5;
+
     items.forEach((item, idx) => {
-      item.classList.remove('is-center', 'is-prev', 'is-next', 'is-far-prev', 'is-far-next', 'is-hidden');
-      const offset = (idx - activeIdx + total) % total;
+      let diff = ((idx - centerPhase) % total + total) % total;
+      if (diff > total / 2) diff -= total;
 
-      if (offset === 0) {
-        item.classList.add('is-center');
-      } else if (offset === 1) {
-        item.classList.add('is-next');
-      } else if (offset === 2) {
-        item.classList.add('is-far-next');
-      } else if (offset === total - 1) {
-        item.classList.add('is-prev');
-      } else if (offset === total - 2) {
-        item.classList.add('is-far-prev');
+      const theta = (diff * 2 * Math.PI) / total;
+      const cosT = Math.cos(theta);
+      const sinT = Math.sin(theta);
+      const frontness = (cosT + 1) / 2;
+
+      const x = sinT * radiusX;
+      const z = (cosT - 1) * radiusZ;
+      const rotY = (-theta * 180) / Math.PI * 0.38;
+      const scale = 0.68 + 0.32 * Math.pow(frontness, 1.1);
+      const opacity = Math.max(0, Math.min(1, (cosT + 0.35) * 1.3));
+      const zIndex = Math.round(frontness * 100);
+
+      item.style.transform = `translate3d(${x.toFixed(2)}px, 0, ${z.toFixed(2)}px) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+      item.style.opacity = opacity.toFixed(3);
+      item.style.zIndex = String(zIndex);
+      item.style.pointerEvents = opacity > 0.2 ? 'auto' : 'none';
+
+      // Focus & highlight the 4 front-most clients symmetrically (-1.5, -0.5, +0.5, +1.5)
+      if (Math.abs(diff) < 1.85) {
+        item.classList.add('is-focused');
       } else {
-        item.classList.add('is-hidden');
+        item.classList.remove('is-focused');
       }
     });
   }
 
-  function rotateTo(index: number) {
-    activeIdx = (index + total) % total;
-    render();
-  }
+  function tick(now: number) {
+    const dt = Math.min(0.05, (now - lastTime) / 1000);
+    lastTime = now;
 
-  function startAutoRotate() {
-    stopAutoRotate();
-    timer = setInterval(() => {
-      rotateTo(activeIdx + 1);
-    }, ROTATE_MS);
-  }
-
-  function stopAutoRotate() {
-    if (timer) {
-      clearInterval(timer);
-      timer = null;
+    if (targetOffset !== null) {
+      let delta = ((targetOffset - phase) % total + total) % total;
+      if (delta > total / 2) delta -= total;
+      if (Math.abs(delta) < 0.01) {
+        phase = (targetOffset % total + total) % total;
+        targetOffset = null;
+      } else {
+        phase += delta * Math.min(1, dt * 6.5);
+      }
+    } else if (!isPaused && !reduceMotion) {
+      phase = (phase + dt * CARDS_PER_SEC) % total;
     }
+
+    renderFrame();
+    requestAnimationFrame(tick);
   }
 
   items.forEach((item, idx) => {
     item.addEventListener('click', () => {
-      if (idx !== activeIdx) {
-        rotateTo(idx);
-        startAutoRotate();
-      }
+      targetOffset = idx;
     });
   });
 
-  carousel.addEventListener('mouseenter', stopAutoRotate);
-  carousel.addEventListener('mouseleave', startAutoRotate);
+  carousel.addEventListener('mouseenter', () => {
+    isPaused = true;
+  });
+  carousel.addEventListener('mouseleave', () => {
+    isPaused = false;
+  });
 
   let touchStartX = 0;
-  carousel.addEventListener('touchstart', (e) => {
-    touchStartX = e.changedTouches[0].clientX;
-    stopAutoRotate();
-  }, { passive: true });
+  carousel.addEventListener(
+    'touchstart',
+    (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+      isPaused = true;
+    },
+    { passive: true }
+  );
 
-  carousel.addEventListener('touchend', (e) => {
-    const diffX = e.changedTouches[0].clientX - touchStartX;
-    if (Math.abs(diffX) > 35) {
-      rotateTo(diffX < 0 ? activeIdx + 1 : activeIdx - 1);
+  carousel.addEventListener(
+    'touchend',
+    (e) => {
+      const diffX = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(diffX) > 30) {
+        targetOffset = Math.round(phase) + (diffX < 0 ? 1 : -1);
+      }
+      isPaused = false;
+    },
+    { passive: true }
+  );
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+      lastTime = performance.now();
     }
-    startAutoRotate();
-  }, { passive: true });
+  });
 
-  render();
-  startAutoRotate();
+  renderFrame();
+  requestAnimationFrame(tick);
 }
 
 /* ===========================================================================
@@ -1180,8 +1193,6 @@ function initHomeExperience() {
     let frame: number | null = null;
     let pointerX = 0;
     let pointerY = 0;
-    let mousePctX = 70;
-    let mousePctY = 44;
 
     const updateParallax = () => {
       frame = null;
@@ -1189,8 +1200,6 @@ function initHomeExperience() {
       hero.style.setProperty('--hero-parallax-y', `${pointerY * 7}px`);
       hero.style.setProperty('--hero-content-x', `${pointerX * -4}px`);
       hero.style.setProperty('--hero-content-y', `${pointerY * -3}px`);
-      hero.style.setProperty('--hero-mouse-x', `${mousePctX}%`);
-      hero.style.setProperty('--hero-mouse-y', `${mousePctY}%`);
     };
 
     hero.addEventListener('pointermove', (event) => {
@@ -1199,16 +1208,12 @@ function initHomeExperience() {
       const relY = (event.clientY - bounds.top) / bounds.height;
       pointerX = relX - 0.5;
       pointerY = relY - 0.5;
-      mousePctX = Math.max(0, Math.min(100, relX * 100));
-      mousePctY = Math.max(0, Math.min(100, relY * 100));
       if (frame === null) frame = requestAnimationFrame(updateParallax);
     });
 
     hero.addEventListener('pointerleave', () => {
       pointerX = 0;
       pointerY = 0;
-      mousePctX = 70;
-      mousePctY = 44;
       if (frame === null) frame = requestAnimationFrame(updateParallax);
     });
   }

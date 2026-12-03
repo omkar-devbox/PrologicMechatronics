@@ -69,9 +69,9 @@ const newsData: Record<string, NewsItemDetails> = {
     readTime: '5 min read',
     author: 'Electrical & Controls Team',
     authorRole: 'Systems R&D',
-    authorAvatar: withBase('/images/solutions/electrical_control_clean.jpg'),
+    authorAvatar: withBase('/images/solutions/Industrial Control Panels Portfolio.webp'),
     location: 'Pune Tech Center',
-    image: withBase('/images/solutions/electrical_control_clean.jpg'),
+    image: withBase('/images/solutions/Industrial Control Panels Portfolio.webp'),
     fullContent: `Prologic Mechatronics has launched its proprietary Industry 4.0 software layer: Prologic Smart SCADA Cloud. Built specifically for complex overhead monorail loops, floor conveyors, and ASRS warehouse cells, the system brings enterprise IoT connectivity straight to shop floor operations.\n\nThe architecture connects field sensors and PLC systems (Siemens S7-1500, Rockwell ControlLogix, and Mitsubishi iQ-R) with cloud edge compute, providing plant managers with real-time operational cycle times, energy consumption heatmaps, and automated predictive failure alerts.\n\nInitial pilot deployments in commercial vehicle assembly lines showed a 19% reduction in unplanned downtime and a 12% boost in overall conveyor energy efficiency.`,
     highlights: [
       'Multi-vendor PLC protocol support (OPC-UA, MQTT, PROFINET, Ethernet/IP)',
@@ -91,7 +91,7 @@ const newsData: Record<string, NewsItemDetails> = {
     authorRole: 'Turnkey Installation',
     authorAvatar: withBase('/images/common/prologic-header-logo.svg'),
     location: 'Chakan Industrial Belt',
-    image: withBase('/images/solutions/floor_conveyor_clean.jpg'),
+    image: withBase('/images/solutions/Crisp%20Engine%20Assembly%20Line.webp'),
     fullContent: `Prologic Mechatronics successfully designed, manufactured, installed, and commissioned an end-to-end heavy cabin transfer conveyor line for a leading commercial vehicle manufacturer in Chakan.\n\nThe project spanned 420 meters of precision heavy-duty roller conveyors, 4 electro-hydraulic transfer cars, and integrated vertical lifters capable of 6-ton payload handling with synchronized positioning within +/- 1.0mm.\n\nThe entire installation was executed during a scheduled 10-day annual plant shutdown without disrupting regular vehicle assembly operations.`,
     highlights: [
       'Turnkey delivery: 420 meters heavy-duty automated conveyor line',
@@ -111,7 +111,7 @@ const newsData: Record<string, NewsItemDetails> = {
     authorRole: 'Engineering Directorate',
     authorAvatar: withBase('/images/about-us/leadership/director-dayanand-dalvi.png'),
     location: 'JW Marriott, Pune',
-    image: withBase('/images/solutions/asrs_systems_clean.jpg'),
+    image: withBase('/images/solutions/Industrial Blue and Orange Gantry Machine.webp'),
     fullContent: `Prologic Mechatronics senior engineering leadership presented the keynote address at the National Industrial Logistics & Warehousing Summit on the theme of "Engineering Carbon-Efficient Material Handling Networks".\n\nThe presentation showcased real-world data from Prologic installations showing up to 31% reductions in lifecycle electrical consumption through the deployment of regenerative vertical lifters, IE4 super-premium efficiency gearmotors, and smart intermittent-run conveyor logic.\n\nThe session was attended by more than 120 senior plant directors, logistics heads, and automation leaders from across India.`,
     highlights: [
       'Keynote presented by Prologic Senior Engineering Leadership',
