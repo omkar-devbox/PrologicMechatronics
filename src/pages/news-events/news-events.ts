@@ -31,7 +31,7 @@ const newsData: Record<string, NewsItemDetails> = {
     authorRole: 'Managing Director',
     authorAvatar: withBase('/images/about-us/leadership/director-dayanand-dalvi.png'),
     location: 'Pune International Exhibition Centre, MIDC',
-    image: withBase('/images/home/capabilities/hero-factory-hd.jpg'),
+    image: withBase('/images/home/capabilities/Modern Prologic Mechatronics Headquarters.webp'),
     fullContent: `Prologic Mechatronics is proud to announce its participation at the prestigious Automation Expo 2026. At Stall B-42, our team of seasoned automation engineers will exhibit live demonstration models of our next-generation Electric Monorail Systems (EMS) and Electric Bi-rail Systems (EBS).\n\nKey highlights include live integration demonstrations of IoT-enabled edge gateways collecting operational vibration, motor current, and thermal telemetry, feeding directly into cloud-based SCADA predictive maintenance systems.\n\nVisitors will also get hands-on access to engineering layouts, simulation models of high-bay ASRS stackers, and specialized automotive chassis transfer systems designed specifically for EV body-in-white (BIW) applications.`,
     highlights: [
       'Live running EMS Monorail carrier demo with synchronized vertical lifting',
@@ -51,7 +51,7 @@ const newsData: Record<string, NewsItemDetails> = {
     authorRole: 'Engineering Operations',
     authorAvatar: withBase('/images/common/prologic-header-logo.svg'),
     location: 'Kuruli Works, Chakan MIDC, Pune',
-    image: withBase('/images/home/capabilities/plant-1-hd.jpg'),
+    image: withBase('/images/home/capabilities/engineering-office.webp'),
     fullContent: `To meet the skyrocketing demand for heavy-duty automotive assembly conveyors and automated logistics lines, Prologic Mechatronics Pvt. Ltd. has completed a massive 25,000 sq.ft. expansion of its dedicated manufacturing and pre-commissioning facility in Kuruli, Chakan.\n\nThe new facility features heavy-duty overhead 20-ton cranes, laser alignment beds, and dedicated pre-commissioning testing bays. This enables full Factory Acceptance Testing (FAT) with actual product payloads before dispatch to OEM sites, dramatically reducing customer on-site commissioning timelines by up to 40%.\n\nWith this milestone, Prologic cements its standing as a turnkey powerhouse capable of executing mega-scale automotive assembly lines simultaneously.`,
     highlights: [
       '25,000 sq.ft. dedicated heavy assembly and pre-commissioning shop floor',
@@ -131,7 +131,7 @@ const newsData: Record<string, NewsItemDetails> = {
     authorRole: 'HSE Committee',
     authorAvatar: withBase('/images/common/prologic-header-logo.svg'),
     location: 'Maharashtra Safety Council',
-    image: withBase('/images/home/capabilities/plant-2-hd.jpg'),
+    image: withBase('/images/home/capabilities/Modern Office Conference Meeting.webp'),
     fullContent: `Prologic Mechatronics Pvt. Ltd. was recognized with the prestigious Safety Excellence Award by the Industrial Safety Council of Maharashtra for recording 1,000,000 continuous safe man-hours across manufacturing works and field installation sites.\n\nStrict adherence to safety interlocking, fail-safe pneumatic braking systems, and rigorous on-site erection protocols have made Prologic a benchmark for safety in industrial automation.\n\nFounder & MD Mr. Dayanand Dalvi thanked the entire engineering and site commissioning workforce for their unwavering commitment to zero harm.`,
     highlights: [
       '1,000,000 continuous safe man-hours milestone achieved',
