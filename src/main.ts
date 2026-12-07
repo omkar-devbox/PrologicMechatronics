@@ -1243,12 +1243,81 @@ function initHomeExperience() {
   cards.forEach((card) => observer.observe(card));
 }
 
+function initShowcaseVideo() {
+  const video = document.getElementById('prologic-showcase-video') as HTMLVideoElement | null;
+  if (!video) return;
+
+  const toggleBtn = document.getElementById('prologic-video-toggle');
+  const muteBtn = document.getElementById('prologic-video-mute');
+  let userPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const syncPlayUI = () => {
+    if (!toggleBtn) return;
+    const isPaused = video.paused;
+    toggleBtn.querySelector('[data-icon="pause"]')?.classList.toggle('hidden', isPaused);
+    toggleBtn.querySelector('[data-icon="play"]')?.classList.toggle('hidden', !isPaused);
+    toggleBtn.setAttribute('aria-label', isPaused ? 'Play video' : 'Pause video');
+  };
+
+  const syncMuteUI = () => {
+    if (!muteBtn) return;
+    const isMuted = video.muted;
+    muteBtn.querySelector('[data-icon="muted"]')?.classList.toggle('hidden', !isMuted);
+    muteBtn.querySelector('[data-icon="unmuted"]')?.classList.toggle('hidden', isMuted);
+    muteBtn.setAttribute('aria-label', isMuted ? 'Unmute video' : 'Mute video');
+  };
+
+  if (userPaused) {
+    video.pause();
+  }
+  syncPlayUI();
+  syncMuteUI();
+
+  toggleBtn?.addEventListener('click', () => {
+    if (video.paused) {
+      userPaused = false;
+      void video.play();
+    } else {
+      userPaused = true;
+      video.pause();
+    }
+    syncPlayUI();
+  });
+
+  muteBtn?.addEventListener('click', () => {
+    video.muted = !video.muted;
+    syncMuteUI();
+  });
+
+  video.addEventListener('play', syncPlayUI);
+  video.addEventListener('pause', syncPlayUI);
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            if (!userPaused && video.paused) {
+              void video.play().catch(() => {});
+            }
+          } else if (!video.paused) {
+            video.pause();
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(video);
+  }
+}
+
 // Initialize all interactive components
 init3DFluidWave();
 initHeroTypewriter();
 initHeroMultiSlider();
 initHeroCustomerCarousel();
 initHomeExperience();
+initShowcaseVideo();
 initNavbarScroll();
 initTestimonialSlider();
 initScrollLoadUnload();

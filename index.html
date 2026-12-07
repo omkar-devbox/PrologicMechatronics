@@ -701,30 +701,69 @@
               <!-- Bottom green accent corner bracket -->
               <div class="absolute -bottom-3 -right-3 w-28 h-10 bg-[#16A34A] rounded-br-2xl hidden sm:block"></div>
 
+              <!-- Ambient Cinematic Glow -->
+              <div
+                class="pointer-events-none absolute -inset-3 rounded-3xl bg-gradient-to-tr from-[#008BD2]/25 via-transparent to-[#16A34A]/20 blur-2xl opacity-75">
+              </div>
+
               <!-- Main Frame Container with Factory Video -->
               <div
-                class="relative z-10 overflow-hidden rounded-2xl md:rounded-3xl border-4 border-white shadow-2xl bg-[#101044] group">
+                class="relative z-10 aspect-video w-full overflow-hidden rounded-2xl md:rounded-3xl border-[3px] border-white/95 shadow-[0_24px_60px_-15px_rgba(10,20,69,0.45)] bg-[#060B28] group">
                 <!-- Actual Factory / Industrial Video Preview -->
-                <video autoplay muted loop playsinline poster="/images/home/about/company-facility-banner.webp"
-                  class="w-full h-[280px] sm:h-[350px] md:h-[380px] object-cover">
+                <video id="prologic-showcase-video" autoplay muted loop playsinline preload="metadata"
+                  disablepictureinpicture controlslist="nodownload noplaybackrate"
+                  poster="/images/home/about/company-facility-banner.webp"
+                  class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]">
                   <source src="/prologic.mp4" type="video/mp4" />
                   <img src="/images/home/about/company-facility-banner.webp"
                     alt="Prologic Mechatronics Automotive Assembly and Material Handling Systems"
                     class="w-full h-full object-cover" />
                 </video>
 
-                <!-- Video HUD Overlay Tag -->
+                <!-- Cinematic Vignette & Scrim Overlay -->
                 <div
-                  class="absolute top-3 left-4 flex items-center gap-2 bg-[#101044]/80 backdrop-blur-md px-3 py-1 rounded-full border border-white/20">
-                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                  <span class="text-[11px] font-bold text-white tracking-wide uppercase">Factory In Action</span>
+                  class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060B28]/80 via-[#060B28]/10 to-[#060B28]/30">
+                </div>
+                <div class="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/15 rounded-2xl md:rounded-3xl">
                 </div>
 
-                <!-- Bottom facility badge overlay -->
-                <div class="absolute bottom-3 right-4 flex items-center justify-end text-white/90 text-xs">
-                  <span
-                    class="bg-[#16A34A] px-3.5 py-1.5 rounded-full text-[11px] font-bold text-white shadow-md uppercase tracking-wider">Turnkey
-                    Assembly Plant</span>
+                <!-- Top HUD Overlay Tag -->
+                <div
+                  class="absolute top-3.5 left-4 flex items-center gap-2 bg-[#060B28]/70 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/15 shadow-sm">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span class="text-[11px] font-bold text-white tracking-wider uppercase">Factory In Action</span>
+                </div>
+
+                <!-- Bottom Cinematic Bar: Facility Label + Minimal Controls -->
+                <div class="absolute bottom-3.5 inset-x-4 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5 bg-[#060B28]/65 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15">
+                    <span class="w-1.5 h-3.5 rounded-full bg-[#16A34A]"></span>
+                    <span class="text-[11px] font-bold text-white uppercase tracking-wider">Turnkey Assembly Plant</span>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    <button id="prologic-video-toggle" type="button" aria-label="Pause video"
+                      class="w-9 h-9 rounded-full bg-[#060B28]/70 hover:bg-[#008BD2] text-white border border-white/20 backdrop-blur-md flex items-center justify-center transition-all duration-200 cursor-pointer shadow-md"
+                      title="Play / Pause">
+                      <svg data-icon="pause" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z" />
+                      </svg>
+                      <svg data-icon="play" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                    </button>
+
+                    <button id="prologic-video-mute" type="button" aria-label="Unmute video"
+                      class="w-9 h-9 rounded-full bg-[#060B28]/70 hover:bg-[#008BD2] text-white border border-white/20 backdrop-blur-md flex items-center justify-center transition-all duration-200 cursor-pointer shadow-md"
+                      title="Mute / Unmute">
+                      <svg data-icon="muted" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" />
+                      </svg>
+                      <svg data-icon="unmuted" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+                      </svg>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
