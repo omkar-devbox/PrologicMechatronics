@@ -1,0 +1,1 @@
+ $env:VITE_BASE="/PrologicMechatronics/"; npm run build
