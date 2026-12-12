@@ -22,14 +22,14 @@
 
   /* Responsive Infosys-inspired Corporate Typography Scale (Mobile -> Tablet -> Desktop) */
   --fs-company-name: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);       /* 20px -> 24px */
-  --fs-hero-heading: clamp(2.25rem, 1.5rem + 2.8vw, 4rem);           /* 36px -> 64px */
+  --fs-hero-heading: clamp(2.25rem, 1.5rem + 2.5vw, 3.625rem);      /* 36px -> 58px (unified with section headings) */
   --fs-section-heading: clamp(2.25rem, 1.5rem + 2.5vw, 3.625rem);   /* 36px -> 58px */
   --fs-card-heading: clamp(1.375rem, 1.15rem + 0.7vw, 1.75rem);      /* 22px -> 28px */
   --fs-subheading: clamp(1.125rem, 1.05rem + 0.5vw, 1.5rem);         /* 18px -> 24px */
   --fs-body: clamp(0.9375rem, 0.85rem + 0.35vw, 1.125rem);           /* 15px -> 18px */
   --fs-learn-more: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);           /* 16px -> 18px */
 
-  --lh-hero: 1.15;
+  --lh-hero: 1.08;
   --lh-heading: 1.08;
   --lh-card: 1.28;
   --lh-subheading: 1.45;
@@ -3877,7 +3877,7 @@ laser-line-emerald {
   font-family: var(--font-sans);
   font-size: var(--fs-hero-heading);
   font-weight: 600;
-  line-height: 1.15;
+  line-height: var(--lh-hero);
   letter-spacing: -0.02em;
   color: var(--color-text-primary);
 }
@@ -3958,7 +3958,7 @@ laser-line-emerald {
   font-family: var(--font-sans);
   font-size: var(--fs-hero-heading);
   font-weight: 600;
-  line-height: 1.15;
+  line-height: var(--lh-hero);
   letter-spacing: -0.02em;
   color: var(--color-text-primary);
 }
@@ -3980,7 +3980,7 @@ main > section:not(#hero-slider-section) h1 {
   font-family: var(--font-sans);
   font-size: var(--fs-hero-heading);
   font-weight: 600;
-  line-height: 1.15;
+  line-height: var(--lh-hero);
   color: var(--color-text-primary);
 }
 
@@ -4019,9 +4019,9 @@ main section h3 {
 /* Company Overview (#about) header & paragraph hierarchy (preserves Inter font) */
 #about .about-overview-title {
   font-family: var(--font-sans);
-  font-size: clamp(2.25rem, 1.5rem + 2.5vw, 3.625rem);
+  font-size: var(--fs-section-heading);
   font-weight: 700;
-  line-height: 1.08;
+  line-height: var(--lh-heading);
   letter-spacing: -0.025em;
   color: #101044;
 }
