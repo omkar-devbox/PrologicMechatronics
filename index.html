@@ -29,11 +29,11 @@
     content="https://prologicmechatronics.com/images/home/capabilities/Modern Prologic Mechatronics Headquarters.webp" />
   <meta property="og:site_name" content="Prologic Mechatronics" />
 
-  <!-- Fonts (Poppins, Judson, Plus Jakarta Sans, JetBrains Mono) -->
+  <!-- Fonts (Inter, JetBrains Mono) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Judson:wght@400;700&family=Poppins:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet" />
 
   <link rel="preload" as="image" href="/images/home/hero/transfer-car-bus-platform.webp" fetchpriority="high" />
@@ -586,6 +586,15 @@
       <!-- Bottom Glass Tab Bar -->
       <div class="hero-glass-bar-wrap">
         <div class="hero-glass-bar">
+          <!-- Prev Arrow Button (Left Side) -->
+          <div class="hero-glass-arrow-wrap hero-glass-arrow-left">
+            <button type="button" id="hero-prev-btn" class="hero-arrow-btn" aria-label="Previous Slide">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+          </div>
+
           <div class="hero-glass-tabs" id="hero-slider-dots" role="tablist" aria-label="Hero Automation Solutions">
             <button type="button" class="hero-glass-tab is-active" data-slide-target="0" role="tab"
               aria-selected="true">
@@ -620,13 +629,8 @@
             </button>
           </div>
 
-          <!-- Prev / Next Arrow Buttons -->
-          <div class="hero-glass-arrows">
-            <button type="button" id="hero-prev-btn" class="hero-arrow-btn" aria-label="Previous Slide">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
-              </svg>
-            </button>
+          <!-- Next Arrow Button (Right Side) -->
+          <div class="hero-glass-arrow-wrap hero-glass-arrow-right">
             <button type="button" id="hero-next-btn" class="hero-arrow-btn hero-arrow-btn-next" aria-label="Next Slide">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
@@ -657,21 +661,20 @@
               <span class="h-[2px] w-14 bg-[#16A34A] rounded-full inline-block"></span>
             </div>
 
-            <!-- Big Bold Company Name (Exact Reference Match) -->
-            <h2
-              class="text-4xl sm:text-5xl md:text-[54px] lg:text-[58px] font-black tracking-tight text-[#101044] leading-[1.08]">
+            <!-- Big Bold Company Name -->
+            <h2 class="about-overview-title">
               Prologic<br />
-              <span class="text-[#008BD2]">Mechatronics</span>
+              <span class="corp-accent">Mechatronics</span>
             </h2>
 
             <!-- Tagline -->
-            <h3 class="text-base sm:text-lg font-semibold text-[#101044] tracking-normal">
+            <h3 class="about-overview-tagline">
               Turnkey automation and control solutions!
             </h3>
 
             <!-- Body Paragraphs -->
-            <div class="space-y-3.5 text-sm sm:text-[18px] leading-relaxed text-[#101044]/90 font-normal">
-              <p>
+            <div class="space-y-3.5">
+              <p class="about-overview-paragraph">
                 <strong class="font-semibold text-[#101044]">Prologic Mechatronics Pvt. Ltd.</strong> is into designing,
                 manufacturing &amp; installation of material handling / SPMs for automotive, logistics &amp; food
                 industry. We undertake turnkey automation of all types of floor conveyors, EMS systems, overhead
@@ -679,13 +682,13 @@
               </p>
             </div>
 
-            <!-- Action Link / Tag -->
-            <div class="pt-2">
-              <a href="/about-us.html"
-                class="inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-[#008BD2] hover:text-[#123B73] transition-colors">
+            <!-- Action Link (18px, font-weight 500, underlined with diagonal arrow) -->
+            <div class="pt-3">
+              <a href="/about-us.html" class="corp-learn-more">
                 <span>Learn More About Our Team &amp; Heritage</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                <svg class="corp-learn-more-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7M17 7H7M17 7V17" />
                 </svg>
               </a>
             </div>
@@ -969,14 +972,14 @@
             <span class="h-[2px] w-14 bg-[#16A34A] rounded-full inline-block"></span>
           </div>
 
-          <!-- Big Bold Display Heading -->
-          <h2 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-[#101044] leading-[1.12]">
+          <!-- Section Heading -->
+          <h2 class="corp-section-heading">
             Comprehensive Material Handling &amp;<br />
-            <span class="text-[#008BD2]">Automation Solutions</span>
+            <span class="corp-accent">Automation Solutions</span>
           </h2>
 
           <!-- Subtitle -->
-          <p class="text-sm sm:text-base md:text-lg text-[#555C75] font-normal leading-relaxed max-w-3xl">
+          <p class="corp-paragraph">
             End-to-end engineered systems for efficient, safe and flexible manufacturing operations.
           </p>
         </div>
@@ -1321,11 +1324,11 @@
               SERVE</span>
             <span class="h-[2px] w-14 bg-[#13C146] rounded-full inline-block"></span>
           </div>
-          <h2 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-[#0A1445] leading-[1.12]">
+          <h2 class="corp-section-heading">
             Specialized Automation for<br />
-            <span class="text-[#008BD2]">Mission-Critical Industries</span>
+            <span class="corp-accent">Mission-Critical Industries</span>
           </h2>
-          <p class="text-sm sm:text-base text-[#474B68] font-normal leading-relaxed max-w-3xl">
+          <p class="corp-paragraph">
             Empowering automotive assembly lines, high-throughput logistics hubs, food processing facilities, and heavy
             engineering plants across India with custom material handling excellence.
           </p>
@@ -1346,9 +1349,9 @@
             </div>
             <div class="p-5 flex-1 flex flex-col justify-between">
               <div>
-                <h3 class="text-lg font-bold text-[#0A1445] mb-2 group-hover:text-[#008BD2] transition-colors">
+                <h3 class="corp-card-heading mb-2 group-hover:text-[#0088C8] transition-colors">
                   Automotive &amp; Commercial Vehicles</h3>
-                <p class="text-xs text-[#555C75] leading-relaxed mb-4">
+                <p class="text-sm text-[#475569] leading-relaxed mb-4">
                   Chassis assembly lines, BIW conveyors, trim line slat conveyors, EMS body drops, and engine transfer
                   lines for OEM plants.
                 </p>
@@ -1382,9 +1385,9 @@
             </div>
             <div class="p-5 flex-1 flex flex-col justify-between">
               <div>
-                <h3 class="text-lg font-bold text-[#0A1445] mb-2 group-hover:text-[#008BD2] transition-colors">
+                <h3 class="corp-card-heading mb-2 group-hover:text-[#0088C8] transition-colors">
                   Warehousing &amp; Logistics</h3>
-                <p class="text-xs text-[#555C75] leading-relaxed mb-4">
+                <p class="text-sm text-[#475569] leading-relaxed mb-4">
                   ASRS stacker crane warehouses, automated sorting, roller conveyors, high-speed vertical lifts, and
                   pallet transfer cars.
                 </p>
@@ -1417,9 +1420,9 @@
             </div>
             <div class="p-5 flex-1 flex flex-col justify-between">
               <div>
-                <h3 class="text-lg font-bold text-[#0A1445] mb-2 group-hover:text-[#008BD2] transition-colors">Food,
+                <h3 class="corp-card-heading mb-2 group-hover:text-[#0088C8] transition-colors">Food,
                   FMCG &amp; Packaging</h3>
-                <p class="text-xs text-[#555C75] leading-relaxed mb-4">
+                <p class="text-sm text-[#475569] leading-relaxed mb-4">
                   Stainless steel sanitary belt conveyors, modular chain conveying, hygienic sorting, and automated
                   packaging transfer stations.
                 </p>
@@ -1448,9 +1451,9 @@
             </div>
             <div class="p-5 flex-1 flex flex-col justify-between">
               <div>
-                <h3 class="text-lg font-bold text-[#0A1445] mb-2 group-hover:text-[#008BD2] transition-colors">Heavy
+                <h3 class="corp-card-heading mb-2 group-hover:text-[#0088C8] transition-colors">Heavy
                   Engineering &amp; Tier 1</h3>
-                <p class="text-xs text-[#555C75] leading-relaxed mb-4">
+                <p class="text-sm text-[#475569] leading-relaxed mb-4">
                   Forged overhead chains, heavy skid transfers, automated welding jigs, customized SPMs, and automated
                   paint shop conveyors.
                 </p>
@@ -1484,13 +1487,13 @@
             </div>
 
             <!-- Main Heading -->
-            <h2 class="text-3xl sm:text-4xl md:text-[42px] font-black tracking-tight text-[#0A1445] leading-[1.15]">
+            <h2 class="corp-section-heading">
               Our Capabilities &amp;<br />
-              <span class="text-[#008BD2]">Company Capacity</span>
+              <span class="corp-accent">Company Capacity</span>
             </h2>
 
             <!-- Narrative / Subtitle -->
-            <p class="text-sm sm:text-base text-[#474B68] font-normal leading-relaxed max-w-xl">
+            <p class="corp-paragraph">
               A strong combination of engineering expertise, manufacturing infrastructure and project execution
               capability to deliver reliable automation solutions.
             </p>
@@ -1873,11 +1876,11 @@
               RESULTS</span>
             <span class="h-[2px] w-14 bg-[#13C146] rounded-full inline-block"></span>
           </div>
-          <h2 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-[#0A1445] leading-[1.12]">
+          <h2 class="corp-section-heading">
             Featured Projects &amp;<br />
-            <span class="text-[#008BD2]">Turnkey Execution</span>
+            <span class="corp-accent">Turnkey Execution</span>
           </h2>
-          <p class="text-sm sm:text-base text-[#474B68] font-normal leading-relaxed max-w-3xl">
+          <p class="corp-paragraph">
             Proven on-ground implementations delivering measurable cycle-time reduction, zero material damage, and 99.8%
             plant uptime for India’s top industrial brands.
           </p>
@@ -1903,9 +1906,9 @@
             </div>
             <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
-                <h3 class="text-xl font-black text-[#0A1445] mb-2 group-hover:text-[#008BD2] transition-colors">
+                <h3 class="corp-card-heading mb-2 group-hover:text-[#0088C8] transition-colors">
                   High-Speed EMS Body-Drop Monorail</h3>
-                <p class="text-xs sm:text-sm text-[#474B68] leading-relaxed mb-4">
+                <p class="text-sm text-[#475569] leading-relaxed mb-4">
                   <strong>Application:</strong> Overhead electric monorail conveyor carrying automotive chassis through
                   assembly stations with millimeter-level synchronization.
                 </p>
@@ -1918,11 +1921,11 @@
                       Downtime Handover</span></div>
                 </div>
               </div>
-              <a href="/contact-us.html"
-                class="inline-flex items-center gap-2 text-xs font-bold text-[#008BD2] hover:text-[#0A1445] transition-colors">
+              <a href="/contact-us.html" class="corp-learn-more">
                 <span>Request Case Study Details</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                <svg class="corp-learn-more-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7M17 7H7M17 7V17" />
                 </svg>
               </a>
             </div>
@@ -1947,9 +1950,9 @@
             </div>
             <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
-                <h3 class="text-xl font-black text-[#0A1445] mb-2 group-hover:text-[#008BD2] transition-colors">
+                <h3 class="corp-card-heading mb-2 group-hover:text-[#0088C8] transition-colors">
                   Automated High-Bay Pallet ASRS</h3>
-                <p class="text-xs sm:text-sm text-[#474B68] leading-relaxed mb-4">
+                <p class="text-sm text-[#475569] leading-relaxed mb-4">
                   <strong>Application:</strong> Turnkey multi-aisle stacker crane warehouse storing 5,000+ pallets with
                   automated infeed/outfeed roller conveyors and WMS integration.
                 </p>
@@ -1962,11 +1965,11 @@
                       Inventory Accuracy</span></div>
                 </div>
               </div>
-              <a href="/contact-us.html"
-                class="inline-flex items-center gap-2 text-xs font-bold text-[#008BD2] hover:text-[#0A1445] transition-colors">
+              <a href="/contact-us.html" class="corp-learn-more">
                 <span>Request Case Study Details</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                <svg class="corp-learn-more-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7M17 7H7M17 7V17" />
                 </svg>
               </a>
             </div>
@@ -1989,9 +1992,9 @@
             </div>
             <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
-                <h3 class="text-xl font-black text-[#0A1445] mb-2 group-hover:text-[#008BD2] transition-colors">Engine
+                <h3 class="corp-card-heading mb-2 group-hover:text-[#0088C8] transition-colors">Engine
                   Slat Conveyor &amp; Scissor Lifters</h3>
-                <p class="text-xs sm:text-sm text-[#474B68] leading-relaxed mb-4">
+                <p class="text-sm text-[#475569] leading-relaxed mb-4">
                   <strong>Application:</strong> Heavy-duty continuous floor slat conveyor linked with hydraulic drop
                   sections for ergonomic commercial powertrain assembly.
                 </p>
@@ -2004,11 +2007,11 @@
                       class="font-bold text-emerald-600">Ergonomic &amp; Safe Assembly</span></div>
                 </div>
               </div>
-              <a href="/contact-us.html"
-                class="inline-flex items-center gap-2 text-xs font-bold text-[#008BD2] hover:text-[#0A1445] transition-colors">
+              <a href="/contact-us.html" class="corp-learn-more">
                 <span>Request Case Study Details</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                <svg class="corp-learn-more-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7M17 7H7M17 7V17" />
                 </svg>
               </a>
             </div>
@@ -2035,13 +2038,13 @@
             </div>
 
             <!-- Main Heading -->
-            <h2 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-[#0A1445] leading-[1.12]">
+            <h2 class="corp-section-heading">
               Engineering Quality, Integration &amp;<br />
-              <span class="text-[#008BD2]">Commissioning Support</span>
+              <span class="corp-accent">Commissioning Support</span>
             </h2>
 
             <!-- Narrative / Subtitle -->
-            <p class="text-sm sm:text-base text-[#474B68] font-normal leading-relaxed max-w-2xl">
+            <p class="corp-paragraph">
               From idea to commissioning, we deliver complete, integrated and reliable material handling and automation
               systems.
             </p>
@@ -2206,13 +2209,13 @@
           </div>
 
           <!-- Main Heading -->
-          <h2 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-[#0A1445] leading-[1.12]">
+          <h2 class="corp-section-heading">
             Clients &amp;<br />
-            <span class="text-[#008BD2]">Industry Partners</span>
+            <span class="corp-accent">Industry Partners</span>
           </h2>
 
           <!-- Narrative / Subtitle -->
-          <p class="text-sm sm:text-base text-[#474B68] font-normal leading-relaxed max-w-3xl">
+          <p class="corp-paragraph">
             Trusted by top global automotive OEMs, Tier 1 manufacturers, and industrial leaders across India and
             worldwide.
           </p>
@@ -2488,12 +2491,12 @@
                 <span class="h-[2px] w-14 bg-[#13C146] rounded-full inline-block"></span>
               </div>
 
-              <h2 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-[#0A1445] leading-[1.12]">
+              <h2 class="corp-section-heading">
                 Start Your Automation<br />
-                <span class="text-[#008BD2]">Journey With Us</span>
+                <span class="corp-accent">Journey With Us</span>
               </h2>
 
-              <p class="text-sm sm:text-base text-[#474B68] font-normal leading-relaxed">
+              <p class="corp-paragraph">
                 From concept to commissioning, our engineering experts design and deliver customized turnkey material
                 handling systems. Share your project requirements for an instant consultation.
               </p>
@@ -2562,8 +2565,8 @@
           <div
             class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-slate-200/90 shadow-xl scroll-reveal-right">
             <div class="mb-6">
-              <h3 class="text-2xl font-black text-[#0A1445] tracking-tight">Request a Turnkey Solution Quote</h3>
-              <p class="text-xs sm:text-sm text-[#555C75] mt-1">Fill in the details below. Our automation engineering
+              <h3 class="corp-card-heading">Request a Turnkey Solution Quote</h3>
+              <p class="text-sm text-[#475569] mt-1.5">Fill in the details below. Our automation engineering
                 team will respond within 24 hours.</p>
             </div>
 

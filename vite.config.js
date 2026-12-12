@@ -37,6 +37,11 @@ function prefixRootUrls(html, basePath) {
 
 export default defineConfig({
   base,
+  server: {
+    watch: {
+      ignored: ['**/public/images/**'],
+    },
+  },
   plugins: [
     tailwindcss(),
     {

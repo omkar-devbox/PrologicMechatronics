@@ -1079,9 +1079,10 @@ function initHeroCustomerCarousel() {
   function renderFrame() {
     const isDesktop = window.innerWidth >= 640;
     const stageWidth = carousel!.clientWidth;
-    const radiusX = isDesktop
-      ? Math.max(265, Math.min(340, stageWidth * 0.46))
-      : Math.max(155, stageWidth * 0.43);
+    const cardWidth = items[0].offsetWidth || (isDesktop ? 122 : 88);
+    const gap = isDesktop ? 10 : 6;
+    const minRadiusForGap = (cardWidth + gap) / (2 * Math.sin(Math.PI / total));
+    const radiusX = Math.max(minRadiusForGap, Math.min(390, stageWidth * 0.44));
     const radiusZ = isDesktop ? 150 : 120;
     // +0.5 centers 4 cards symmetrically at the front (-1.5, -0.5, +0.5, +1.5)
     const centerPhase = phase + 0.5;
