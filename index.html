@@ -312,50 +312,51 @@
 
     <!-- 1. HERO AUTOMOTIVE CONVEYOR SECTION-->
     <section class="hero-automotive-stage relative w-full overflow-hidden" id="hero-slider-section">
-      <!-- Universal Adaptive Hero Background Slides (Supports JPG/PNG/WebP/AVIF, any aspect ratio, configurable focal/fit/overlay) -->
-      <div class="hero-automotive-bg" id="hero-bg-container">
-        <!-- Slide 1: Turnkey Automation / Bus Transfer Platform & BIW EMS -->
-        <div class="hero-slide-bg is-active" data-fit="cover" data-focal="center 54%" data-focal-mobile="center 52%">
-          <img class="hero-slide-img" src="/images/home/hero/transfer-car-bus-platform.webp"
-            alt="PROLOGIC Bus Transfer Platform and Overhead EMS" loading="eager" fetchpriority="high"
-            decoding="async" />
-        </div>
-        <!-- Slide 2: Tow Chain Conveyors -->
-        <div class="hero-slide-bg" data-fit="cover" data-focal="center 44%" data-focal-mobile="center 42%">
-          <img class="hero-slide-img" src="/images/home/hero/tow-chain-conveyor.webp"
-            alt="Heavy-duty Tow Chain Conveyor for commercial trucks" loading="lazy" decoding="async" />
-        </div>
-        <!-- Slide 3: Slat Conveyors -->
-        <div class="hero-slide-bg" data-fit="cover" data-focal="center 44%" data-focal-mobile="center 42%">
-          <img class="hero-slide-img" src="/images/home/hero/slat-conveyor-chassis.webp"
-            alt="Automotive Chassis Assembly Line Slat Conveyor" loading="lazy" decoding="async" />
-        </div>
-        <!-- Slide 4: Engine Handling System & Car EMS -->
-        <div class="hero-slide-bg" data-fit="cover" data-focal="center 36%" data-focal-mobile="center 32%">
-          <img class="hero-slide-img" src="/images/home/hero/engine-handling-ems.webp"
-            alt="Overhead Electrified Monorail System for Engine Handling" loading="lazy" decoding="async" />
-        </div>
-        <!-- Slide 5: Just in Time Delivery & Lifters-Elevators -->
-        <div class="hero-slide-bg" data-fit="cover" data-focal="center 46%" data-focal-mobile="42% 45%">
-          <img class="hero-slide-img" src="/images/home/hero/just-in-time-delivery.webp"
-            alt="Automated Dispatch Dock and Multi-tier Roller Conveyor" loading="lazy" decoding="async" />
-        </div>
-        <!-- Slide 6: Transfer Cars & Turn Tables -->
-        <div class="hero-slide-bg" data-fit="cover" data-focal="center 48%" data-focal-mobile="center 48%">
-          <img class="hero-slide-img" src="/images/home/hero/rail-transfer-car.webp"
-            alt="Yellow Industrial Transfer Car on Rails" loading="lazy" decoding="async" />
+      <svg class="absolute h-0 w-0" aria-hidden="true" focusable="false">
+        <defs>
+          <clipPath id="hero-photo-outline" clipPathUnits="objectBoundingBox">
+            <path d="M.18 0 H.95 Q1 0 .995 .095 L.886 .905 Q.873 1 .811 1 H.115 C.042 1 -.016 .902 .007 .746 L.105 .127 Q.122 0 .18 0 Z" />
+          </clipPath>
+        </defs>
+      </svg>
+      <div class="hero-photo-frame">
+        <span class="hero-frame-stripes" aria-hidden="true"></span>
+        <div class="hero-photo-window" id="hero-bg-container">
+          <!-- Slide 1: Turnkey Automation / Bus Transfer Platform & BIW EMS -->
+          <div class="hero-slide-bg is-active" data-fit="cover" data-focal="center 54%" data-focal-mobile="center 52%">
+            <img class="hero-slide-img" src="/images/home/hero/transfer-car-bus-platform.webp"
+              alt="PROLOGIC Bus Transfer Platform and Overhead EMS" loading="eager" fetchpriority="high"
+              decoding="async" />
+          </div>
+          <!-- Slide 2: Tow Chain Conveyors -->
+          <div class="hero-slide-bg" data-fit="cover" data-focal="center 44%" data-focal-mobile="center 42%">
+            <img class="hero-slide-img" src="/images/home/hero/tow-chain-conveyor.webp"
+              alt="Heavy-duty Tow Chain Conveyor for commercial trucks" loading="lazy" decoding="async" />
+          </div>
+          <!-- Slide 3: Slat Conveyors -->
+          <div class="hero-slide-bg" data-fit="cover" data-focal="center 44%" data-focal-mobile="center 42%">
+            <img class="hero-slide-img" src="/images/home/hero/slat-conveyor-chassis.webp"
+              alt="Automotive Chassis Assembly Line Slat Conveyor" loading="lazy" decoding="async" />
+          </div>
+          <!-- Slide 4: Engine Handling System & Car EMS -->
+          <div class="hero-slide-bg" data-fit="cover" data-focal="center 36%" data-focal-mobile="center 32%">
+            <img class="hero-slide-img" src="/images/home/hero/engine-handling-ems.webp"
+              alt="Overhead Electrified Monorail System for Engine Handling" loading="lazy" decoding="async" />
+          </div>
+          <!-- Slide 5: Just in Time Delivery & Lifters-Elevators -->
+          <div class="hero-slide-bg" data-fit="cover" data-focal="center 46%" data-focal-mobile="42% 45%">
+            <img class="hero-slide-img" src="/images/home/hero/just-in-time-delivery.webp"
+              alt="Automated Dispatch Dock and Multi-tier Roller Conveyor" loading="lazy" decoding="async" />
+          </div>
+          <!-- Slide 6: Transfer Cars & Turn Tables -->
+          <div class="hero-slide-bg" data-fit="cover" data-focal="center 48%" data-focal-mobile="center 48%">
+            <img class="hero-slide-img" src="/images/home/hero/rail-transfer-car.webp"
+              alt="Yellow Industrial Transfer Car on Rails" loading="lazy" decoding="async" />
+          </div>
         </div>
       </div>
 
-      <!-- Subtle unified light-theme vignette -->
-      <div class="hero-auto-vignette" aria-hidden="true"></div>
-
-      <!-- Hero Typography, Eyebrow, CTAs & 4 Feature Pillars + Right-Side Customer Slider -->
-      <div
-        class="relative z-10 w-full mx-auto flex-1 flex flex-col justify-center px-4 sm:px-8 lg:px-12 pt-20 sm:pt-24 md:pt-28 pb-3 sm:pb-4">
-        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 lg:gap-10 w-full">
-          <!-- Left Column: Slides + Valued Clients -->
-          <div class="w-full lg:max-w-[46%] xl:max-w-[45%]">
+      <div class="hero-copy-column">
             <div
               class="w-full text-left relative min-h-[220px] sm:min-h-[250px] md:min-h-[270px] flex flex-col justify-center"
               id="hero-slides-wrapper">
@@ -578,9 +579,6 @@
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-
       </div>
 
       <!-- Bottom Glass Tab Bar -->
@@ -654,14 +652,10 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
 
           <!-- Left Column: Company Overview & Description -->
-          <div class="lg:col-span-6 space-y-5 scroll-reveal-left">
+          <div class="overview-copy lg:col-span-6 scroll-reveal-left">
             <!-- Eyebrow with green accent line (Exact Reference Match) -->
-            <div class="flex items-center gap-3">
-              <span class="text-xs sm:text-sm font-bold tracking-wider text-[#101044] uppercase">Company Overview</span>
-              <span class="h-[2px] w-14 bg-[#16A34A] rounded-full inline-block"></span>
-            </div>
+            <div class="section-eyebrow">Company Overview</div>
 
-            <!-- Big Bold Company Name -->
             <h2 class="about-overview-title">
               Prologic<br />
               <span class="corp-accent">Mechatronics</span>
@@ -675,15 +669,14 @@
             <!-- Body Paragraphs -->
             <div class="space-y-3.5">
               <p class="about-overview-paragraph">
-                <strong class="font-semibold text-[#101044]">Prologic Mechatronics Pvt. Ltd.</strong> is into designing,
+                <strong class="font-semibold">Prologic Mechatronics Pvt. Ltd.</strong> is into designing,
                 manufacturing &amp; installation of material handling / SPMs for automotive, logistics &amp; food
                 industry. We undertake turnkey automation of all types of floor conveyors, EMS systems, overhead
                 conveyors, AGVs, Pick to light, ASRS etc. We also provide Industry 4.0 upgradation for existing plants.
               </p>
             </div>
 
-            <!-- Action Link (18px, font-weight 500, underlined with diagonal arrow) -->
-            <div class="pt-3">
+            <div class="overview-action">
               <a href="/about-us.html" class="corp-learn-more">
                 <span>Learn More About Our Team &amp; Heritage</span>
                 <svg class="corp-learn-more-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -965,17 +958,14 @@
       class="solutions-grid-section relative scroll-mt-24 overflow-hidden py-10 sm:py-10 bg-[#E9EEF7] border-b border-slate-200">
       <div class="relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Section Header (Clean Left-Aligned Company Style) -->
-        <div class="mb-12 max-w-4xl space-y-4 scroll-reveal">
+        <div class="solutions-intro scroll-reveal">
           <!-- Eyebrow with green accent line (Exact Match to Company Overview header) -->
-          <div class="flex items-center gap-3">
-            <span class="text-xs sm:text-sm font-bold tracking-wider text-[#101044] uppercase">Our Solutions</span>
-            <span class="h-[2px] w-14 bg-[#16A34A] rounded-full inline-block"></span>
-          </div>
+          <div class="section-eyebrow">Our Solutions</div>
 
           <!-- Section Heading -->
           <h2 class="corp-section-heading">
-            Comprehensive Material Handling &amp;<br />
-            <span class="corp-accent">Automation Solutions</span>
+            Comprehensive Material Handling
+            <span class="corp-accent">&amp;&nbsp;Automation Solutions</span>
           </h2>
 
           <!-- Subtitle -->
@@ -1220,11 +1210,7 @@
       <div class="mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Section Header -->
         <div class="mb-10 max-w-4xl space-y-4 scroll-reveal">
-          <div class="flex items-center gap-3">
-            <span class="text-xs sm:text-sm font-bold tracking-wider text-[#101044] uppercase">Industries We
-              Serve</span>
-            <span class="h-[2px] w-14 bg-[#16A34A] rounded-full inline-block"></span>
-          </div>
+          <div class="section-eyebrow">Industries We Serve</div>
           <h2 class="corp-section-heading">
             Specialized Automation for<br />
             <span class="corp-accent">Mission-Critical Industries</span>
@@ -1336,10 +1322,7 @@
         </svg>
         <div class="capacity-intro">
           <!-- Eyebrow with green accent line -->
-          <div class="flex items-center gap-3">
-            <span class="text-xs sm:text-sm font-bold tracking-wider text-[#101044] uppercase">Our Capabilities</span>
-            <span class="h-[2px] w-14 bg-[#16A34A] rounded-full inline-block"></span>
-          </div>
+          <div class="section-eyebrow">Our Capabilities</div>
 
           <!-- Main Heading -->
           <h2 class="corp-section-heading">
@@ -1718,11 +1701,7 @@
       <div class="mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Section Header -->
         <div class="mb-10 max-w-4xl space-y-4 scroll-reveal">
-          <div class="flex items-center gap-3">
-            <span class="text-xs sm:text-sm font-bold tracking-wider text-[#101044] uppercase">Case Studies &amp; Real
-              Results</span>
-            <span class="h-[2px] w-14 bg-[#16A34A] rounded-full inline-block"></span>
-          </div>
+          <div class="section-eyebrow">Case Studies &amp; Real Results</div>
           <h2 class="corp-section-heading">
             Featured Projects &amp;<br />
             <span class="corp-accent">Turnkey Execution</span>
@@ -1870,11 +1849,7 @@
           <!-- Left Column (7 cols): Header, Title, Subtitle -->
           <div class="lg:col-span-7 space-y-4 scroll-reveal-left">
             <!-- Eyebrow with green accent line (Exact Match: OUR STRENGTH) -->
-            <div class="flex items-center gap-3">
-              <span class="text-xs sm:text-sm font-bold tracking-wider text-[#101044] uppercase">Why Choose
-                Prologic</span>
-              <span class="h-[2px] w-14 bg-[#16A34A] rounded-full inline-block"></span>
-            </div>
+            <div class="section-eyebrow">Why Choose Prologic</div>
 
             <!-- Main Heading -->
             <h2 class="corp-section-heading">
@@ -2042,10 +2017,7 @@
         <!-- Section Header (Exact Reference Match Style) -->
         <div class="mb-10 max-w-4xl space-y-4 scroll-reveal">
           <!-- Eyebrow with green accent line -->
-          <div class="flex items-center gap-3">
-            <span class="text-xs sm:text-sm font-bold tracking-wider text-[#101044] uppercase">Trusted Partners</span>
-            <span class="h-[2px] w-14 bg-[#16A34A] rounded-full inline-block"></span>
-          </div>
+          <div class="section-eyebrow">Trusted Partners</div>
 
           <!-- Main Heading -->
           <h2 class="corp-section-heading">
@@ -2324,11 +2296,7 @@
           <!-- Left Column (5 cols): Header, Title, Subtitle, Direct Phone & Email -->
           <div class="lg:col-span-5 space-y-6 scroll-reveal-left">
             <div class="space-y-4">
-              <div class="flex items-center gap-3">
-                <span class="text-xs sm:text-sm font-bold tracking-wider text-[#101044] uppercase">Contact / Request a
-                  Quote</span>
-                <span class="h-[2px] w-14 bg-[#16A34A] rounded-full inline-block"></span>
-              </div>
+              <div class="section-eyebrow">Contact / Request a Quote</div>
 
               <h2 class="corp-section-heading">
                 Start Your Automation<br />
