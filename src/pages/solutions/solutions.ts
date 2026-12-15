@@ -72,4 +72,15 @@ document.addEventListener('DOMContentLoaded', () => {
       filterSolutions();
     });
   }
+
+  // 3. Scroll smoothly to hash target (e.g. /solutions.html#floor-conveyors)
+  if (window.location.hash) {
+    const targetId = window.location.hash.slice(1);
+    const targetEl = document.getElementById(targetId);
+    if (targetEl) {
+      requestAnimationFrame(() => {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+  }
 });

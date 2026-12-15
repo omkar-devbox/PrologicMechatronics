@@ -55,7 +55,15 @@ export default defineConfig({
       configureServer(server) {
         server.middlewares.use((req, res, next) => {
           if (!req.url) return next();
-          const cleanUrl = req.url.split('?')[0];
+          const queryIndex = req.url.indexOf('?');
+          const query = queryIndex >= 0 ? req.url.slice(queryIndex) : '';
+          let cleanUrl = queryIndex >= 0 ? req.url.slice(0, queryIndex) : req.url;
+
+          if (base !== '/' && cleanUrl.startsWith(base)) {
+            cleanUrl = '/' + cleanUrl.slice(base.length);
+          }
+
+          const targetPrefix = base === '/' ? '/' : base;
 
           for (const page of pages) {
             if (
@@ -63,15 +71,15 @@ export default defineConfig({
               cleanUrl === `/${page}.html` ||
               cleanUrl === `/${page}/`
             ) {
-              req.url = `/src/pages/${page}/${page}.html` + (req.url.includes('?') ? '?' + req.url.split('?')[1] : '');
+              req.url = `${targetPrefix}src/pages/${page}/${page}.html${query}`;
               break;
             }
             if (cleanUrl === `/${page}.css`) {
-              req.url = `/src/pages/${page}/${page}.css` + (req.url.includes('?') ? '?' + req.url.split('?')[1] : '');
+              req.url = `${targetPrefix}src/pages/${page}/${page}.css${query}`;
               break;
             }
             if (cleanUrl === `/${page}.ts` || cleanUrl === `/${page}.js`) {
-              req.url = `/src/pages/${page}/${page}.ts` + (req.url.includes('?') ? '?' + req.url.split('?')[1] : '');
+              req.url = `${targetPrefix}src/pages/${page}/${page}.ts${query}`;
               break;
             }
           }

@@ -110,3 +110,7 @@
   color: #101044;
   font-weight: 500;
 }
+
+.solution-card-item[id] {
+  scroll-margin-top: 7.5rem;
+}
